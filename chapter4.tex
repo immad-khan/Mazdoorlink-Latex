@@ -1,0 +1,622 @@
+\setcounter{chapter}{4}
+\chapter*{Chapter 4}
+\setcounter{section}{0}
+\addcontentsline{toc}{chapter}{Chapter 4}
+\markboth{Software Development}{Software Development}
+
+\section*{Software Development}
+\addcontentsline{toc}{section}{Software Development}
+
+This chapter describes how the MazdoorLink design is realized in the Flutter
+mobile application. It summarizes the coding conventions and development
+environment, then presents the 29 system workflows through the use cases and
+SSDs defined in Chapter~2. Each workflow is related to the functional
+requirements, architecture, and class model. The Dart excerpts are illustrative
+examples because the application source is not included in the workspace.
+
+The implementation follows the documented serverless client-side architecture:
+the Flutter application communicates directly with Firebase Authentication,
+Cloud Firestore, Cloudinary, and location services. The report's functional
+requirements table is used as the source of implementation status. A screen
+design or use-case description indicates intended behavior; it is not, by
+itself, evidence that a feature is implemented. Features marked Pending in
+Chapter~2 are therefore described as planned or incomplete rather than as
+delivered functionality.
+
+\section{Coding Standards}
+
+The application is written in Dart and follows its standard formatting and
+naming conventions to keep the interface, service, and data-handling code
+consistent. The following conventions are used throughout the implementation:
+
+\begin{itemize}
+    \item Source files use \texttt{lower\_snake\_case}; class, enum, and
+    extension names use \texttt{UpperCamelCase}; variables, methods, and
+    parameters use \texttt{lowerCamelCase}.
+    \item Private Dart members are prefixed with an underscore. Constants use
+    descriptive names and are declared consistently with their scope.
+    \item Indentation uses two spaces, with consistent brace placement and one
+    statement per line. Long expressions and parameter lists are wrapped for
+    readability.
+    \item Methods and widgets have focused responsibilities. Presentation
+    widgets handle rendering and user interaction, while reusable service
+    logic encapsulates Firebase and external-service operations.
+    \item Asynchronous operations are handled using Dart's asynchronous
+    programming conventions. UI code provides appropriate loading, success,
+    and error feedback around operations that depend on remote services.
+    \item Firestore field names and job-state values are used consistently
+    across the customer and worker workflows so that both roles interpret a
+    booking's state in the same way.
+\end{itemize}
+
+\section{Development Environment}
+
+MazdoorLink is developed as a cross-platform Flutter application using Dart
+in Android Studio. Flutter supports a shared mobile codebase for Android and
+iOS, while its widget model supports role-specific screens and the simplified
+controls required by the worker interface. Android Studio provides the
+development environment for editing, running, and debugging the application.
+
+\begin{table}[H]
+\centering
+\caption{Development Environment and Main Integrations}
+\label{tab:development_environment}
+\begin{tabularx}{\textwidth}{|p{3.5cm}|X|}
+\hline
+\textbf{Tool or service} & \textbf{Role in the project} \\
+\hline
+Android Studio & Integrated development environment used to edit, run, and debug the Flutter application. \\
+\hline
+Flutter and Dart & Build the Android and iOS application from a shared codebase and implement the role-specific user interfaces. \\
+\hline
+Firebase Authentication & Manage user account authentication and identity for customer, worker, and administrator access flows. \\
+\hline
+Cloud Firestore & Store user, job, and other application records, and provide live updates to supported customer and worker workflows. \\
+\hline
+Cloudinary & Host profile and verification media; the application stores the returned media URL with the relevant Firestore record. \\
+\hline
+Google Maps and Geolocator & Support map display and device location access for location-aware booking and tracking interfaces. \\
+\hline
+Image selection and localization libraries & Support selecting profile media and presenting English/Urdu interface text with appropriate text direction. \\
+\hline
+\end{tabularx}
+\end{table}
+
+The development setup requires the Flutter/Dart toolchain and the Android or
+iOS platform tooling for a simulator, emulator, or physical device. The
+application is connected to the configured Firebase project for
+Authentication and Firestore. External integrations require their respective
+project configuration and platform permissions, including map/location access
+and media selection. Dependencies are resolved through the Flutter project's
+package manifest. Exact Android Studio, SDK, and package versions are not
+listed in the
+available project documentation and should be added from the final build
+configuration when those details are confirmed.
+
+For deployment, the mobile client communicates with managed Firebase services
+and Cloudinary directly; the architecture does not include a custom
+application server. Android and iOS are the target platforms. Production
+publishing details and store release versions are not specified in this
+chapter.
+
+
+\section{Software Description}
+
+This section follows the 29 use cases and corresponding system sequence
+diagrams (SSDs) specified in Chapter~2. The summaries describe the modeled
+workflows; implementation status is taken from the functional requirements
+table in Chapter~2. An SSD documents intended behavior and is not, by itself,
+evidence that a feature is implemented.
+
+The excerpts are reference examples. Snippets for Pending requirements show proposed flows only and do not change their implementation status.
+File paths shown in white are suggested locations; the exact Dart source files were not provided.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{cd (1).png}
+\caption{Class Model Referenced by the Implementation}
+\label{fig:implementation_classdiagram}
+\end{figure}
+
+\subsection{Snippet 1: Customer Sign Up and Login}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/screens/customer/auth\_screen.dart}}\par
+\subsubsection*{Description}
+
+The customer signs in or creates an account using the modeled email and
+password flow, with email verification and password recovery. Successful
+access opens the customer home screen. \textbf{Status:} Implemented (FR-C01).
+\begin{verbatim}
+final auth = FirebaseAuth.instance;
+final credential = isNewUser
+    ? await auth.createUserWithEmailAndPassword(
+        email: email,
+        password: password,
+      )
+    : await auth.signInWithEmailAndPassword(
+        email: email,
+        password: password,
+      );
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 2: Customer Selects Service Category and Issue}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/screens/customer/service\_selection\_screen.dart}}\par
+\subsubsection*{Description}
+
+The customer chooses a service category and issue, selects a payment method,
+and proceeds to find matching workers. \textbf{Status:} Implemented (FR-C02).
+\begin{verbatim}
+setState(() {
+  selectedCategory = category;
+  selectedIssue = null;
+});
+
+void selectIssue(String issue) {
+  setState(() => selectedIssue = issue);
+}
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 3: Intelligent Worker Filtering}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/workers\_service.dart}}\par
+\subsubsection*{Description}
+
+The customer selects a map location. The system filters workers by category,
+skills, online availability, and the specified 25 km radius, then displays
+matching profiles. \textbf{Status:} Implemented (FR-C03).
+\begin{verbatim}
+final result = await FirebaseFirestore.instance
+    .collection('workers')
+    .where('category', isEqualTo: category)
+    .where('isOnline', isEqualTo: true)
+    .get();
+
+final matching = result.docs
+    .map(Worker.fromDoc)
+    .where((worker) => worker.skills.any(requiredSkills.contains))
+    .where((worker) => Geolocator.distanceBetween(
+          customerLat, customerLng, worker.latitude, worker.longitude,
+        ) <= 25000)
+    .toList();
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 4: Customer Hires Worker}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/workers\_service.dart}}\par
+\subsubsection*{Description}
+
+The customer reviews a worker profile, specifies the offered price and payment
+method, and submits a request. The modeled job record starts as pending with
+an expiration time and is sent to the worker as an offer. \textbf{Status:}
+Implemented (FR-C04).
+\begin{verbatim}
+await FirebaseFirestore.instance.collection('jobs').add({
+  'customerId': customerId,
+  'workerId': workerId,
+  'status': 'pending',
+  'createdAt': FieldValue.serverTimestamp(),
+  'expiresAt': Timestamp.fromDate(
+    DateTime.now().add(const Duration(minutes: 5)),
+  ),
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 5: Chat between Customer and Worker}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/screens/customer/chat\_screen.dart}}\par
+\subsubsection*{Description}
+
+After a job is accepted, the customer and worker exchange real-time messages
+and may request English--Urdu translation. \textbf{Status:} Pending (FR-C05
+and FR-W08).
+\begin{verbatim}
+await FirebaseFirestore.instance
+    .collection('conversations')
+    .doc(conversationId)
+    .collection('messages')
+    .add({
+  'senderId': currentUserId,
+  'text': messageText,
+  'createdAt': FieldValue.serverTimestamp(),
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 6: Customer Views Job History}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/workers\_service.dart}}\par
+\subsubsection*{Description}
+
+The customer views past and ongoing job requests, with status changes modeled
+as live updates. The functional requirements table marks booking history as
+pending. \textbf{Status:} Pending (FR-C11).
+\begin{verbatim}
+Stream<QuerySnapshot<Map<String, dynamic>>> watchCustomerJobs(
+  String customerId,
+) => FirebaseFirestore.instance
+    .collection('jobs')
+    .where('customerId', isEqualTo: customerId)
+    .orderBy('createdAt', descending: true)
+    .snapshots();
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 7: Real-Time Worker Tracking Map}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/workers\_service.dart}}\par
+\subsubsection*{Description}
+
+After the worker accepts a job, the customer follows the worker's location.
+Arrival confirmations update both participants and advance the job workflow.
+\textbf{Status:} Implemented (FR-C07).
+\begin{verbatim}
+Geolocator.getPositionStream().listen((position) {
+  FirebaseFirestore.instance.collection('jobs').doc(jobId).update({
+    'workerLocation': GeoPoint(position.latitude, position.longitude),
+    'locationUpdatedAt': FieldValue.serverTimestamp(),
+  });
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 8: Customer Cancels Job}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/workers\_service.dart}}\par
+\subsubsection*{Description}
+
+Before the worker arrives, the customer can cancel the job and provide a
+reason, which is recorded and communicated to the worker. \textbf{Status:}
+Implemented (FR-C08).
+\begin{verbatim}
+await FirebaseFirestore.instance.collection('jobs').doc(jobId).update({
+  'status': 'cancelled',
+  'cancellationReason': reason,
+  'cancelledAt': FieldValue.serverTimestamp(),
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 9: Customer Complaint and Admin Chat}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/complaints\_service.dart}}\par
+\subsubsection*{Description}
+
+The customer submits a complaint about a booking and contacts support; an
+administrator reviews the complaint and replies. \textbf{Status:} Pending
+(FR-C09).
+\begin{verbatim}
+await FirebaseFirestore.instance.collection('complaints').add({
+  'jobId': jobId,
+  'customerId': customerId,
+  'details': complaintText,
+  'status': 'open',
+  'createdAt': FieldValue.serverTimestamp(),
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 10: Worker Sign Up, Login, and Approval}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/screens/worker/registration\_screen.dart}}\par
+\subsubsection*{Description}
+
+The worker accesses or creates an account, submits personal details and
+verification documents, and awaits administrator approval or rejection.
+\textbf{Status:} Implemented (FR-W01).
+\begin{verbatim}
+final credential = await FirebaseAuth.instance
+    .createUserWithEmailAndPassword(email: email, password: password);
+
+await FirebaseFirestore.instance
+    .collection('users')
+    .doc(credential.user!.uid)
+    .set({'role': 'worker', 'approvalStatus': 'pending'});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 11: Worker Toggles Online/Offline Presence}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/workers\_service.dart}}\par
+\subsubsection*{Description}
+
+The worker changes availability. The modeled flow updates online status and
+last-seen time, sends periodic heartbeats, and marks the worker offline when
+the app enters the background. \textbf{Status:} Implemented (FR-W02).
+\begin{verbatim}
+Timer.periodic(const Duration(seconds: 30), (_) {
+  workerRef.update({
+    'isOnline': true,
+    'lastSeenAt': FieldValue.serverTimestamp(),
+  });
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 12: Worker Manages Skills and Rates}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/workers\_service.dart}}\par
+\subsubsection*{Description}
+
+The worker adds or edits offered services and rates, then saves these profile
+details for customers to view. \textbf{Status:} Implemented (FR-W03).
+\begin{verbatim}
+await workerRef.update({
+  'services': services.map((service) => {
+    'name': service.name,
+    'rate': service.rate,
+  }).toList(),
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 13: Worker Receives Job Offers}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/workers\_service.dart}}\par
+\subsubsection*{Description}
+
+Available workers receive new requests through the real-time job stream;
+expired offers are no longer shown as available. \textbf{Status:} Implemented
+(FR-W04).
+\begin{verbatim}
+final offers = FirebaseFirestore.instance
+    .collection('jobs')
+    .where('workerId', isEqualTo: workerId)
+    .where('status', isEqualTo: 'pending')
+    .snapshots()
+    .map((snapshot) => snapshot.docs.where((doc) =>
+        doc.data()['expiresAt'].toDate().isAfter(DateTime.now())).toList());
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 14: Worker Accepts or Declines Job}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/workers\_service.dart}}\par
+\subsubsection*{Description}
+
+The worker accepts or declines an offer. Acceptance and subsequent job-state
+updates are reflected in the customer's view. \textbf{Status:} Implemented
+(FR-W05).
+\begin{verbatim}
+await FirebaseFirestore.instance.runTransaction((transaction) async {
+  final snapshot = await transaction.get(jobRef);
+  if (snapshot.data()?['status'] != 'pending') {
+    throw StateError('This offer is no longer available.');
+  }
+  transaction.update(jobRef, {'status': accept ? 'accepted' : 'declined'});
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 15: Worker Views Earnings and Tops Up Balance}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/screens/worker/earnings\_screen.dart}}\par
+\subsubsection*{Description}
+
+The worker views earnings and transaction history and can initiate an account
+balance top-up. Both functions remain pending in the requirements table.
+\textbf{Status:} Pending (FR-W06 and FR-W09).
+\begin{verbatim}
+final completedJobs = await FirebaseFirestore.instance
+    .collection('jobs')
+    .where('workerId', isEqualTo: workerId)
+    .where('status', isEqualTo: 'completed')
+    .get();
+
+final earnings = completedJobs.docs.fold<num>(
+  0, (total, job) => total + (job.data()['amount'] ?? 0),
+);
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 16: Worker Voice Navigation (Accessibility)}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/speech\_service.dart}}\par
+\subsubsection*{Description}
+
+The worker navigates using Urdu voice commands. Chapter~2 notes that the UI
+exists but the speech-recognition service is still a stub. \textbf{Status:}
+Pending (FR-W07).
+\begin{verbatim}
+final command = await speechService.listen(localeId: 'ur_PK');
+switch (command.toLowerCase()) {
+  case 'jobs':
+    openJobs();
+    break;
+  case 'settings':
+    openSettings();
+    break;
+}
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 17: Customer and Worker Change App Language}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/app\_scope.dart}}\par
+\subsubsection*{Description}
+
+The customer or worker selects English or Urdu, and the chosen language is
+applied across the interface. \textbf{Status:} Implemented (FR-G03).
+\begin{verbatim}
+AppScope.of(context).setLocale(Locale(languageCode));
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 18: Admin Worker Approval Workflow}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/screens/admin/worker\_approval\_screen.dart}}\par
+\subsubsection*{Description}
+
+The administrator reviews a pending worker's identity, contact details, and
+submitted documents, then approves the application or rejects it with a
+reason. \textbf{Status:} Implemented (FR-A01).
+\begin{verbatim}
+await FirebaseFirestore.instance.collection('users').doc(workerId).update({
+  'approvalStatus': approved ? 'approved' : 'rejected',
+  'rejectionReason': approved ? null : reason,
+  'reviewedAt': FieldValue.serverTimestamp(),
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 19: Admin Views Jobs and Applies Penalty}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/screens/admin/jobs\_screen.dart}}\par
+\subsubsection*{Description}
+
+The administrator reviews ongoing and completed jobs and may apply a penalty
+to a completed job as described in the use case. \textbf{Status:} Pending
+(FR-A02).
+\begin{verbatim}
+await FirebaseFirestore.instance.collection('penaltyRequests').add({
+  'jobId': jobId,
+  'workerId': workerId,
+  'amount': penaltyAmount,
+  'status': 'pending_review',
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 20: Admin Views Platform Stats}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/screens/admin/platform\_stats\_screen.dart}}\par
+\subsubsection*{Description}
+
+The administrator views measures such as revenue, active jobs, user totals,
+service categories, and booking trends. \textbf{Status:} Pending (FR-A03).
+\begin{verbatim}
+final activeJobs = await jobsRef.where('status', isEqualTo: 'working').get();
+final completedJobs = await jobsRef
+    .where('status', isEqualTo: 'completed')
+    .get();
+final userCount = (await usersRef.get()).docs.length;
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 21: Admin Manages Damage Claims and Security Deposits}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/damage\_claims\_service.dart}}\par
+\subsubsection*{Description}
+
+The administrator reviews damage claims and may deduct compensation from a
+worker's security deposit. Chapter~2 notes that the full claim lifecycle and
+financial transaction logic are planned for a future phase. \textbf{Status:}
+Pending (FR-A04).
+\begin{verbatim}
+await FirebaseFirestore.instance.collection('damage_claims').add({
+  'jobId': jobId,
+  'customerId': customerId,
+  'description': claimDetails,
+  'status': 'submitted',
+  'createdAt': FieldValue.serverTimestamp(),
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 22: Customer Adds Favourite Worker}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/workers\_service.dart}}\par
+\subsubsection*{Description}
+
+The customer saves a preferred worker for quicker access during future
+service searches. \textbf{Status:} Implemented (FR-C10).
+\begin{verbatim}
+await customerRef.update({
+  'favoriteWorkerIds': FieldValue.arrayUnion([workerId]),
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 23: Customer Views Past and Active Bookings}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/screens/customer/bookings\_screen.dart}}\par
+\subsubsection*{Description}
+
+The customer opens the bookings view and selects active or past records, with
+completed booking details shown for reference. This shares the same
+requirement as Snippet~6. \textbf{Status:} Pending (FR-C11).
+\begin{verbatim}
+final bookings = await FirebaseFirestore.instance
+    .collection('jobs')
+    .where('customerId', isEqualTo: customerId)
+    .get();
+final active = bookings.docs.where((job) =>
+    !['completed', 'cancelled'].contains(job.data()['status']));
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 24: Customer Rates Worker}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/ratings\_service.dart}}\par
+\subsubsection*{Description}
+
+After a service is completed, the customer submits a rating for the worker.
+\textbf{Status:} Pending (FR-C12).
+\begin{verbatim}
+await FirebaseFirestore.instance.collection('ratings').add({
+  'jobId': jobId,
+  'workerId': workerId,
+  'customerId': customerId,
+  'score': score,
+  'createdAt': FieldValue.serverTimestamp(),
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 25: Customer Pays for Services}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/payments\_service.dart}}\par
+\subsubsection*{Description}
+
+The customer pays the worker for a booked service. Payment processing is not
+marked as implemented in the requirements table. \textbf{Status:} Pending
+(FR-C13).
+\begin{verbatim}
+await FirebaseFirestore.instance.collection('paymentRequests').add({
+  'jobId': jobId,
+  'customerId': customerId,
+  'amount': amount,
+  'status': 'pending',
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 26: Worker Tops Up Account Balance}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/balance\_service.dart}}\par
+\subsubsection*{Description}
+
+The worker adds funds to the account balance. This is also included in Use
+Case~15 and remains pending. \textbf{Status:} Pending (FR-W09).
+\begin{verbatim}
+await FirebaseFirestore.instance.collection('balanceTopUps').add({
+  'workerId': workerId,
+  'amount': amount,
+  'method': paymentMethod,
+  'status': 'pending',
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 27: Users Control App Functions Using Voice Commands}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/speech\_service.dart}}\par
+\subsubsection*{Description}
+
+The user invokes application functions through spoken commands. This general
+voice-control requirement is distinct from the worker navigation flow in Use
+Case~16. \textbf{Status:} Pending (FR-G01).
+\begin{verbatim}
+final action = voiceActions[recognizedCommand.toLowerCase()];
+if (action != null) {
+  await action();
+}
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 28: Customers and Workers Upload Profile Pictures}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/services/cloudinary\_service.dart}}\par
+\subsubsection*{Description}
+
+The customer or worker selects and uploads or updates a profile picture.
+\textbf{Status:} Implemented (FR-G02).
+\begin{verbatim}
+final imageUrl = await CloudinaryService().uploadImage(imageFile);
+await FirebaseFirestore.instance.collection('users').doc(userId).update({
+  'profileImageUrl': imageUrl,
+});
+\end{verbatim}
+\par\vspace{0.4cm}
+
+\subsection{Snippet 29: Users Change App Language}
+\noindent\textcolor{white}{\scriptsize\texttt{Suggested file: lib/app\_scope.dart}}\par
+\subsubsection*{Description}
+
+The user switches the interface language between English and Urdu. This
+repeats the language-change behavior in Snippet~17. \textbf{Status:}
+Implemented (FR-G03).
+\begin{verbatim}
+final locale = Locale(languageCode);
+AppScope.of(context).setLocale(locale);
+await FirebaseFirestore.instance.collection('users').doc(userId).update({
+  'languageCode': locale.languageCode,
+});
+\end{verbatim}
+\par\vspace{0.4cm}

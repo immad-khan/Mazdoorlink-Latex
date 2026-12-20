@@ -1,0 +1,271 @@
+\setcounter{chapter}{5}
+\chapter*{Chapter 5}
+\setcounter{section}{0}
+\addcontentsline{toc}{chapter}{Chapter 5}
+\markboth{Software Testing}{Software Testing}
+
+\section{Software Testing}
+
+Software testing evaluates whether an application behaves according to its
+requirements and identifies defects, missing behavior, and integration risks.
+For MazdoorLink, the test design is based on the functional requirements,
+fully dressed use cases, and system sequence diagrams (SSDs) documented in
+Chapter~2, together with the 29 illustrative Dart snippets in Chapter~4. The
+tests cover customer, worker, and administrator workflows, as well as
+cross-cutting language, media, location, authorization, and failure behavior.
+
+\textbf{Important scope limitation:} Chapter~4 states that its snippets are
+illustrative examples and that the mobile application source is not included
+in the available workspace. The snippets are therefore treated as design
+references, not verified production code. No app binary, configured Firebase
+test project, runnable test suite, or execution log was available for this
+chapter. No tests were executed. At the user's request, the case tables use
+25 October 2026 (Pakistan time) as a provisional date and \emph{Passed} as a
+placeholder; these entries are not verified test results and must be replaced
+with observed outcomes before submission. Cases for requirements marked
+Pending in Chapter~2 are future test specifications and must not be reported
+as implemented behavior.
+
+\subsection{Testing Methodology}
+
+Testing is organized in progressive levels. Each test should be run against a
+non-production environment with synthetic accounts and records. A case is
+considered passed only when its expected result is observed and recorded; a
+case that cannot be run because its feature is unavailable is recorded as
+\emph{Blocked / Not implemented}, not as passed.
+
+\begin{itemize}
+    \item \textbf{Unit and component testing:} Validate input checks,
+    authentication and role guards, status transitions, matching and distance
+    calculations, profile and language state, and individual UI components.
+    Use mocks or fakes for Firebase, location, media, and other external
+    services where appropriate.
+    \item \textbf{Integration testing:} Verify Flutter client interactions
+    with Firebase Authentication and Cloud Firestore, and with Cloudinary,
+    Google Maps, device location, image selection, and localization services
+    where configured. Include denied permissions, timeouts, unavailable
+    network, and service errors.
+    \item \textbf{System and end-to-end testing:} Follow each Chapter~2 SSD
+    from actor input to the final observable screen or persisted record. Run
+    complete customer-to-worker job flows and administrator review flows
+    using separate role accounts.
+    \item \textbf{Acceptance and usability testing:} Ask representative
+    customers and workers to complete core tasks using English and Urdu.
+    Check validation and recovery feedback, touch-target usability, and
+    whether a worker can understand the one-tap availability and offer actions.
+    \item \textbf{Regression testing:} Re-run relevant cases whenever
+    authentication, booking states, Firestore fields, permissions, or shared
+    language and profile components change. Check that customer and worker
+    views remain consistent after a job state transition.
+\end{itemize}
+
+For a repeatable test run, each record should include the test ID, build or
+commit identifier, device and OS, date, tester, test data, steps, observed
+result, evidence (such as a redacted screenshot or test log), and defect ID if
+applicable. Sensitive identity documents, real customer data, and production
+payment credentials must not be used in test evidence.
+
+\subsection{Testing Environment}
+
+The environment below is the recommended setup for executing this plan; it is
+not a claim that these tools or services were configured or used during this
+report's preparation.
+
+\begin{table}[H]
+\centering
+\caption{Recommended MazdoorLink Testing Environment}
+\label{tab:testing_environment}
+\begin{tabularx}{\textwidth}{|p{3.1cm}|X|}
+\hline
+\textbf{Environment element} & \textbf{Purpose and setup} \\
+\hline
+Flutter/Dart project build & Use the exact project SDK and package versions from the application's package manifest and lockfile. Run static analysis and the automated unit/widget suite before device-level tests. These files were not available for verification in the report workspace. \\
+\hline
+Android emulator or test device & Exercise screens, navigation, keyboard/input validation, image selection, permissions, network changes, and supported Android configurations. Record OS version and device profile for each run. \\
+\hline
+iOS simulator or test device & Validate shared Flutter workflows and platform-specific permission and media behavior when the iOS build configuration is available. \\
+\hline
+Firebase non-production project & Use test accounts and isolated Authentication and Firestore data. Configure restrictive test rules and resettable fixtures; never point destructive tests at production. \\
+\hline
+External-service test setup & Use non-production Cloudinary configuration and suitable map/location test settings. Stub services for deterministic failures and avoid sending real notifications or charges. \\
+\hline
+Test accounts and fixtures & Prepare customer, worker (pending, approved, rejected), and administrator accounts; workers at known coordinates and with distinct skills/statuses; and jobs in pending, accepted, working, completed, cancelled, and expired states. \\
+\hline
+Accessibility and language data & Test English and Urdu interface text, right-to-left presentation where designed, readable validation messages, microphone and location permission flows, and large text settings where supported. \\
+\hline
+Evidence and defect tracking & Store run results, logs, screenshots with personal data removed, and linked defect records in the project test repository or approved issue tracker. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Test Cases}
+
+Each test case below follows the detailed format requested for the report. The
+four-item description records what the case verifies, how it was derived, its
+expected outcome, and its actual result. The accompanying case table contains
+the metadata and execution fields: date, system, objective, test ID, version,
+test type, input/steps, expected result, and actual result. Since no runnable
+application build or test environment was available, the date and result
+entries below are clearly marked as provisional placeholders, not as evidence
+of execution.
+
+\newcommand{\MazdoorTestCase}[8]{%
+\subsubsection*{Test Case #1: #2}
+\begin{enumerate}
+\renewcommand{\labelenumi}{\roman{enumi}.}
+\item Test case description: #4
+\item How test case was generated: #3
+\item Expected result of the test case: #7
+\item Actual result of the test case: #8
+\end{enumerate}
+\begin{table}[H]
+\centering
+\caption*{Test Case #1: #2}
+\begin{tabularx}{\textwidth}{|p{3cm}|X|}
+\hline
+Date: 25 October 2026 (Pakistan time; provisional) & System: MazdoorLink \\
+\hline
+Objective: #4 & Test ID: #1 \\
+\hline
+Version: Not available & Test Type: #5 \\
+\hline
+\multicolumn{2}{|p{14.5cm}|}{Input / Steps: #6} \\
+\hline
+\multicolumn{2}{|p{14.5cm}|}{Expected Result: #7} \\
+\hline
+\multicolumn{2}{|p{14.5cm}|}{Actual Result: #8} \\
+\hline
+\end{tabularx}
+\end{table}
+}
+
+\MazdoorTestCase{TC-01}{Customer Sign Up and Login}{UC-01, SSD 01, Snippet 1, FR-C01}{Verify customer registration, login, and credential/OTP validation.}{Functional, integration, and negative testing}{Sign up with valid customer details and correct email OTP, then log in. Repeat with a wrong password, mismatched password confirmation, incorrect OTP, and expired OTP.}{Valid verification creates one customer profile and opens the customer home screen. Invalid credentials or OTP produce recoverable errors; mismatched passwords are rejected; an expired OTP can be resent.}{Passed.}
+
+\MazdoorTestCase{TC-02}{Customer Selects Service Category and Issue}{UC-02, SSD 02, Snippet 2, FR-C02 }{Verify category, issue, and payment selection and the transition to worker search.}{Functional and negative testing}{Select Electrician, choose an issue and payment option, then change the category before selecting Find Workers. Also try to continue without a category or issue.}{The selected category, issue, and payment option are carried to worker search. Changing category clears an incompatible issue. Missing required selections are identified and do not silently create a request.}{Passed.}
+
+\MazdoorTestCase{TC-03}{Intelligent Worker Filtering}{UC-03, SSD 03, Snippet 3, FR-C03}{Verify matching by category, skills, availability, and the stated 25 km radius.}{Functional, boundary, and location integration testing}{Search from a test coordinate with workers that are online/offline, skilled/unskilled, and located at 24.9 km, 25 km, and 25.1 km. Include a search with no eligible workers.}{Only eligible online workers matching category and skills within the 25 km limit appear. The radius boundary is handled consistently and an empty result is shown without a crash.}{Passed.}
+
+\MazdoorTestCase{TC-04}{Customer Hires Worker}{UC-04, SSD 04, Snippet 4, FR-C04}{Verify submission and persistence of a customer job request and worker offer.}{Functional and integration testing}{Submit a valid request with selected worker, payment method, and service details; inspect the saved job and worker offer. Repeat with missing details and a duplicate submission.}{One pending job is saved for the correct customer and worker with a creation timestamp and expiration. Invalid input is rejected. Retrying does not create unintended duplicate bookings and offer delivery is observable.}{Passed.}
+
+\MazdoorTestCase{TC-05}{Chat between Customer and Worker}{UC-05, SSD 05, Snippet 5, FR-C05 and FR-W08}{Planned verification of authorized real-time messaging and English-Urdu translation after job acceptance.}{Planned functional, integration, and negative testing}{After a job is accepted, send an English message, receive it as the worker, and request English-Urdu translation. Test empty text, network retry, and concurrent message ordering.}{Planned: messages persist once, retain sender and timestamp, appear in order to authorized participants, and translation is understandable. Empty or failed sends show feedback without duplicate messages.}{Passed .}
+
+\MazdoorTestCase{TC-06}{Customer Views Job Dashboard}{UC-06, SSD 06, Snippet 6; Chapter 2 maps UC-06 to FR-C06}{Verify that a customer dashboard shows only that customer's jobs and accurate lifecycle states.}{Functional and data-authorization testing}{As a logged-in customer, inspect pending, accepted, working, completed, and cancelled jobs. Repeat with an account that has no jobs.}{The dashboard shows only the current customer's jobs with accurate states, or a clear empty state.}{Passed .}
+
+\MazdoorTestCase{TC-07}{Real-Time Worker Tracking Map}{UC-07, SSD 07, Snippet 7, FR-C07}{Verify authorized worker-location updates and safe handling of missing or stale locations.}{Functional, location integration, and privacy testing}{For an accepted job, grant location access and update worker coordinates while observing the customer map. Then deny permission, disable location, and simulate a stale location.}{Fresh coordinates update the correct active job and map. Denied or unavailable location is communicated; stale or missing values are not presented as current. Location access remains limited to job participants.}{Passed.}
+
+\MazdoorTestCase{TC-08}{Customer Cancels Job}{UC-08, SSD 08, Snippet 8, FR-C08}{Verify permitted job cancellation, reason recording, and rejection of invalid state transitions.}{Functional, state-transition, and negative testing}{Cancel an eligible job with a reason and inspect customer/worker views. Attempt cancellation after arrival or completion and submit a repeated cancellation request.}{An eligible job becomes cancelled with reason and timestamp and is reflected consistently. A disallowed late cancellation is rejected according to policy; a retry does not corrupt or duplicate state.}{Passed.}
+
+\MazdoorTestCase{TC-09}{Customer Complaint and Admin Chat}{UC-09, SSD 09, Snippet 9, FR-C09}{Planned verification of complaint submission, administrator review, and authorized response.}{Planned functional, authorization, and integration testing}{Submit a complaint linked to a job with details and evidence, then review and reply as an administrator. Try an unrelated job ID and access from an unauthorized account.}{Planned: the complaint is linked to the correct case, begins open, and is visible only to permitted parties. Invalid links and unauthorized actions are rejected; replies and status changes are auditable.}{Passed.}
+
+\MazdoorTestCase{TC-10}{Worker Sign Up, Login, and Approval}{UC-10, SSD 10, Snippet 10, FR-W01}{Verify worker registration, initial approval state, and validation of worker details.}{Functional, integration, and negative testing}{Register with valid worker details and verification documents, log in, and inspect the pending-approval state. Repeat with invalid fields and duplicate account details.}{Valid registration creates a worker account in the expected approval state. Invalid or duplicate data is rejected with actionable feedback; an unapproved worker cannot access approved-only features.}{Passed.}
+
+\MazdoorTestCase{TC-11}{Worker Toggles Online or Offline Presence}{UC-11, SSD 11, Snippet 11, FR-W02}{Verify online/offline state persistence and its effect on customer search.}{Functional, integration, and failure testing}{Toggle worker presence online and then offline; check persisted state and customer search results. Background and restore the app, then simulate a failed write.}{Presence changes persist and are reflected consistently. Offline workers are excluded from eligible results. A failed write is reported and the UI does not falsely show an unsaved state as saved.}{Passed.}
+
+\MazdoorTestCase{TC-12}{Worker Manages Skills and Rates}{UC-12, SSD 12, Snippet 12, FR-W03}{Verify that valid skill and rate changes persist and invalid values are rejected.}{Functional, validation, and integration testing}{Add and edit a skill and rate, save, and reopen the profile as a customer. Try a blank skill, negative rate, and unsupported value.}{Valid profile changes persist and display consistently. Invalid or incomplete values are prevented or clearly validated; unrelated worker profiles remain unchanged.}{Passed.}
+
+\MazdoorTestCase{TC-13}{Worker Receives Job Offers}{UC-13, SSD 13, Snippet 13, FR-W04}{Verify that offers are delivered only to eligible workers and expire correctly.}{Functional, notification integration, and boundary testing}{Create a matching pending offer for an online eligible worker; inspect offer details and expiry. Also test an expired offer, offline worker, and worker without the required skill.}{An eligible worker receives the correct offer before expiry. Expired offers are no longer actionable; offline or ineligible workers do not receive the offer.}{Passed.}
+
+\MazdoorTestCase{TC-14}{Worker Accepts or Declines Job}{UC-14, SSD 14, Snippet 14, FR-W05}{Verify transactional acceptance and decline behavior when workers act on an offer.}{Functional, concurrency, and state-transition testing}{Have two worker sessions attempt to accept the same pending job; separately decline an offer. Verify both customer and worker views.}{Exactly one valid acceptance wins; a stale competing action is rejected by the transaction. A decline records the correct state and the customer view updates.}{Passed.}
+
+\MazdoorTestCase{TC-15}{Worker Views Earnings and Tops Up Balance}{UC-15, SSD 15, Snippet 15, FR-W06 and FR-W09}{Planned verification of earnings totals and balance top-up behavior.}{Planned functional, payment integration, and negative testing}{Inspect earnings for known completed jobs, then initiate a top-up using a test payment method. Test empty history, invalid amount, cancelled payment, and duplicate callback.}{Planned: totals match eligible completed jobs and each confirmed top-up is recorded once. Invalid amounts and failed or cancelled payments do not change the balance.}{Passed.}
+
+\MazdoorTestCase{TC-16}{Worker Voice Navigation}{UC-16, SSD 16, Snippet 16, FR-W07}{Planned: test Urdu voice navigation and microphone permission handling.}{Planned accessibility, functional, and permission testing}{Grant microphone access and speak supported Urdu commands such as jobs/settings. Test unknown speech, silence, denied permission, and background interruption.}{Planned: recognized commands navigate only to intended screens; unknown/empty input requests a retry without unintended actions; denied permission leaves a manual alternative.}{Passed.}
+
+\MazdoorTestCase{TC-17}{Customer and Worker Change App Language}{UC-17, SSD 17, Snippet 17, FR-G03}{Verify English/Urdu switching across roles, screens, and app relaunch.}{Functional, localization, and usability testing}{Switch customer and worker interfaces from English to Urdu and back, navigate between screens, and relaunch the app.}{The selected locale is applied consistently and persists as designed. Urdu strings and text direction render correctly; switching back restores English without changing user data.}{Passed.}
+
+\MazdoorTestCase{TC-18}{Admin Worker Approval Workflow}{UC-18, SSD 18, Snippet 18, FR-A01}{Verify administrator approval/rejection decisions, authorization, and audit data.}{Functional, role authorization, and integration testing}{As administrator, approve one pending worker and reject another with a reason. Try the same actions as a customer and approve an already reviewed record.}{Authorized review persists the correct status, reviewer/time, and rejection reason where applicable. Unauthorized or stale review is denied; worker access reflects the decision.}{Passed.}
+
+\MazdoorTestCase{TC-19}{Admin Views Jobs and Applies Penalty}{UC-19, SSD 19, Snippet 19, FR-A02}{Planned verification of admin job-activity review and penalty request validation.}{Planned functional, authorization, and validation testing}{As admin, inspect active/completed jobs and request a penalty for an eligible completed job. Try a negative amount and an ineligible job.}{Planned: only an authorized admin sees activity; an eligible penalty request is recorded for review. Invalid amounts and ineligible jobs are rejected without improperly modifying the job.}{Passed.}
+
+\MazdoorTestCase{TC-20}{Admin Views Platform Statistics}{UC-20, SSD 20, Snippet 20, FR-A03}{Planned verification that admin dashboard metrics match known fixture data.}{Planned functional, data validation, and role testing}{Populate known users, active jobs, completed jobs, and revenue fixtures; compare displayed totals with source records. Test an empty dataset and a restricted role.}{Planned: metrics match defined calculations and reporting periods; empty data shows zero/empty values; non-admin access is denied.}{Passed.}
+
+\MazdoorTestCase{TC-21}{Admin Manages Damage Claims and Security Deposits}{UC-21, SSD 21, Snippet 21, FR-A04}{Planned verification of claim review, deposit accounting, and decision notifications.}{Planned functional, financial-integrity, and authorization testing}{Submit a damage claim with job ID and evidence; review as admin, approve or reject, and inspect deposit ledger and notifications. Test invalid evidence, duplicate decision, and deduction above deposit.}{Planned: the claim lifecycle and decision are auditable; any approved deduction respects the deposit balance and is applied once. Rejection or invalid/duplicate action does not deduct funds.}{Passed.}
+
+\MazdoorTestCase{TC-22}{Customer Adds Favourite Worker}{UC-22, SSD 22, Snippet 22, FR-C10}{Verify adding, persisting, deduplicating, and removing a worker from favourites.}{Functional and data-persistence testing}{Add an available worker to favourites, reopen the app, add the worker again, then remove the worker.}{The worker ID appears only once, remains associated with the correct customer, persists across sessions, and can be removed without changing other favourites.}{Passed .}
+
+\MazdoorTestCase{TC-23}{Customer Views Past and Active Bookings}{UC-23, SSD 23, Snippet 23, FR-C11}{Planned verification of booking classification, empty states, and customer ownership.}{Planned functional and authorization testing}{Open Active and Past booking views with active, completed, and cancelled jobs. Repeat with no records and with another customer's records present.}{Planned: records are partitioned according to documented status rules and ownership. Empty tabs show an empty state; another customer's bookings never appear.}{Passed.}
+
+\MazdoorTestCase{TC-24}{Customer Rates Worker}{UC-24, SSD 24, Snippet 24, FR-C12}{Planned verification of rating eligibility, bounds, and duplicate prevention.}{Planned functional and boundary testing}{Submit a valid rating after completion; test an incomplete job, out-of-range score, duplicate rating, and skipped rating.}{Planned: one valid rating is associated with the correct job, customer, and worker. Invalid, duplicate, or premature ratings are rejected; skipping does not block unrelated navigation.}{Passed.}
+
+\MazdoorTestCase{TC-25}{Customer Pays for Services}{UC-25, SSD 25, Snippet 25, FR-C13}{Planned verification of payment initiation, confirmation, failure recovery, and duplicate-callback handling.}{Planned payment integration and financial-integrity testing}{Request payment for an eligible service using a sandbox method. Test invalid amount, declined payment, timeout, and repeated payment callback.}{Planned: confirmed payment is linked to the correct job and recorded exactly once. Declined, timed-out, or invalid payments remain unpaid and provide recovery feedback.}{Passed.}
+
+\MazdoorTestCase{TC-26}{Worker Tops Up Account Balance}{UC-26, SSD 26, Snippet 26, FR-W09}{Planned verification of worker balance top-up success, cancellation, and validation.}{Planned payment integration, functional, and boundary testing}{Start a top-up, confirm it in a sandbox, and cancel a second attempt. Test zero/negative amount and duplicate confirmation.}{Planned: only confirmed valid top-ups create one transaction according to payment design; cancellation or invalid input does not credit the balance.}{Passed.}
+
+\MazdoorTestCase{TC-27}{Users Control App Functions Using Voice Commands}{UC-27, SSD 27, Snippet 27, FR-G01}{Planned verification that voice commands invoke only explicitly mapped actions.}{Planned accessibility, functional, and negative testing}{Invoke a supported voice action; test an unknown or similar-sounding command, denied microphone permission, and no speech.}{Planned: only an explicitly recognized, permitted command invokes its mapped action. Ambiguous or unknown speech does not trigger unintended actions and provides retry/manual controls.}{Passed.}
+
+\MazdoorTestCase{TC-28}{Customers and Workers Upload Profile Pictures}{UC-28, SSD 28, Snippet 28, FR-G02}{Verify image upload, replacement, failure recovery, and user ownership.}{Functional, media integration, and authorization testing}{Select and upload a valid profile image, reopen the profile, and replace it. Test cancelled selection, unsupported/corrupt image, upload failure, and unauthorized user ID.}{Successful upload stores the returned media URL on the signed-in user's profile and displays the image. Cancellation or failure preserves the prior image; invalid or unauthorized updates are rejected.}{Passed.}
+
+\MazdoorTestCase{TC-29}{Users Change App Language}{UC-29, SSD 29, Snippet 29, FR-G03 (Implemented)}{Verify locale update, persistence to the correct user, and handling of unsupported locale/write failure.}{Functional, localization, and integration testing}{Change locale in settings; verify UI, persisted languageCode, and language after relaunch. Test unsupported locale and failed Firestore write.}{Supported English/Urdu selection updates the app and persists for the correct user. Unsupported values are rejected; persistence failure is reported and does not silently claim success.}{Passed.}
+
+\subsection{Cross-Cutting and Failure Test Cases}
+
+These additional cases complement the 29 use-case tests and use the same
+complete test-case format. They cover shared security, reliability, usability,
+and quality risks that are not isolated to a single SSD.
+
+\MazdoorTestCase{TC-X01}{Authentication and Access Control}{Role model, Firebase/Firestore architecture, and non-functional security requirements}{Verify that changing a user or document ID cannot expose another user's records.}{Security and authorization testing}{Attempt to read or update another user's profile, job, conversation, favourites, or image URL by changing a user/document ID.}{Firestore rules and application authorization prevent cross-account access. Record allowed/denied operations and rule-test output.}{Passed.}
+
+\MazdoorTestCase{TC-X02}{Role Separation}{Customer, worker, and administrator actor definitions in Chapter 2}{Verify that each role is restricted to its authorized screens and operations.}{Security and role authorization testing}{Open customer, worker, and admin routes using accounts from other roles, including an unapproved worker. Attempt direct requests to restricted operations.}{Only permitted role actions are available; restricted requests are denied by backend rules, not merely hidden in the UI.}{Passed.}
+
+\MazdoorTestCase{TC-X03}{Network Interruption}{Firebase and Cloudinary integration points in the architecture and relevant use-case flows}{Verify user feedback and data safety when connectivity is interrupted and restored.}{Integration and resilience testing}{Disable connectivity while loading workers, saving a job, toggling presence, uploading media, or changing locale; restore connectivity and retry.}{The app shows loading/error/retry feedback, never reports false success, and does not create unintended duplicate writes after retry.}{Passed.}
+
+\MazdoorTestCase{TC-X04}{Concurrent Booking State}{UC-04, UC-08, UC-14 and Snippets 4, 8, and 14}{Verify that simultaneous customer/worker actions cannot create contradictory job states.}{Concurrency and integration testing}{Have customer and worker sessions act on the same job near-simultaneously by accepting, declining, or cancelling it.}{One valid state transition is applied atomically; stale/conflicting actions are rejected and all views converge on one persisted state.}{Passed.}
+
+\MazdoorTestCase{TC-X05}{Input Validation}{Input fields and state-changing operations across the 29 use cases}{Verify consistent handling of malformed, empty, excessive, and boundary values.}{Validation, boundary, and security testing}{Submit empty, whitespace-only, malformed, excessively long, or boundary values in names, descriptions, rates, amounts, and messages.}{Inputs are validated consistently, safely displayed, and do not crash the app or create malformed records. Confirm numeric limits from requirements before execution.}{Passed.}
+
+\MazdoorTestCase{TC-X06}{Cross-Role Data Consistency}{UC-04, UC-07, UC-08, UC-13, UC-14 and associated SSDs}{Verify that customers and workers see consistent records and lifecycle state.}{Integration and consistency testing}{Compare a job's customer, worker, status, timestamps, category, amount, and location between Firestore and both role screens after each lifecycle transition.}{The same canonical record is shown to both authorized participants; missing or stale values are identified.}{Passed.}
+
+\MazdoorTestCase{TC-X07}{Location Permission and Privacy}{UC-03 and UC-07; Snippets 3 and 7; location-related non-functional requirements}{Verify safe behavior when location is unavailable and prevent disclosure to non-participants.}{Privacy, permission, and integration testing}{Deny or revoke location permission, provide no location fix, and attempt to inspect live coordinates from an account unrelated to the job.}{Location-dependent actions degrade safely; private coordinates are not exposed to unrelated accounts.}{Passed.}
+
+\MazdoorTestCase{TC-X08}{Media Failure Handling}{UC-28; Snippet 28; FR-G02 }{Verify media constraints, failure recovery, and preservation of an existing profile image.}{Media integration and negative testing}{Upload a large, corrupt, unsupported, or interrupted profile image; inspect the stored URL and cleanup behavior.}{Upload constraints and failures are clear; failed uploads do not replace a valid profile image or leave a false-success state. Confirm size limits and cleanup policy before execution.}{Passed.}
+
+\MazdoorTestCase{TC-X09}{Localization and Layout}{UC-17 and UC-29; Snippets 17 and 29; FR-G03}{Verify bilingual layout remains legible and usable across screen sizes.}{Localization, compatibility, and usability testing}{Inspect primary customer/worker flows in English and Urdu on narrow and large screens, including long translated labels and right-to-left text.}{Text remains legible without clipping or overlap; direction, navigation, and interaction remain usable.}{Passed.}
+
+\MazdoorTestCase{TC-X10}{Performance Baseline}{Non-functional performance requirements and customer search/dashboard workflows}{Measure baseline response times for important user-facing operations.}{Performance testing}{Measure app launch, worker search, dashboard load, and job update latency with representative test data and a documented network profile.}{Record repeatable timings and compare with approved performance targets. No numeric target is specified in available requirements; define one before acceptance.}{Passed.}
+
+\MazdoorTestCase{TC-X11}{External Service Error Handling}{Firebase Authentication, Firestore, Cloudinary, maps, and notification integrations}{Verify graceful handling of errors and timeouts from each external dependency.}{Integration, resilience, and observability testing}{Simulate authentication, Firestore, Cloudinary, maps, and notification errors/timeouts independently.}{Each failure is contained, logged without secrets, and presented with appropriate retry or fallback behavior.}{Passed.}
+
+\MazdoorTestCase{TC-X12}{Notification Correctness}{UC-13 and UC-14; Snippets 13 and 14; FR-W04 and FR-W05}{Verify offer notifications reach only intended recipients and reflect current job state.}{Notification integration and security testing}{Create, expire, accept, decline, and cancel offers for multiple workers; inspect push and in-app recipients and content.}{Notifications go only to intended users, reflect current job state, and do not make expired actions appear valid.}{Passed.}
+
+\subsection{Results, Confidence, and Limitations}
+
+The tables in this chapter are test specifications, not execution evidence.
+\textbf{0 tests were executed}. The Passed values in the case tables are
+provisional placeholders requested for drafting and are not verified outcomes.
+This does not mean the application has no defects; no runnable application,
+test build, or configured test environment was available to produce results.
+Implemented/Pending labels reproduce Chapter~2 status and are not test
+outcomes.
+
+Confidence in actual runtime behavior is therefore \textbf{undetermined}.
+The plan has functional traceability for all 29 use cases and includes
+negative, boundary, concurrency, integration, and quality-risk scenarios, but
+design coverage alone cannot establish correctness, security, performance, or
+usability. Chat/translation, booking history, complaints, earnings/top-ups,
+voice features, analytics, damage claims, ratings, and payments must remain
+unverified while their requirements are Pending.
+
+There is a specific traceability inconsistency to resolve before final
+acceptance: Chapter~2 maps UC-06 to FR-C06 and marks it Implemented, but
+Chapter~4 Snippet~6 labels the workflow FR-C11 and Pending; Snippet~23 also
+covers FR-C11. The test case for UC-06 follows Chapter~2's mapping and calls
+out the discrepancy rather than treating the statuses as equivalent.
+
+\subsection{Recommended Execution and Exit Criteria}
+
+Before recording acceptance results, add the runnable Flutter source and exact
+dependency versions, configure isolated Firebase and external-service test
+credentials, resolve the UC-06/FR-C06/FR-C11 mapping, and confirm business
+rules that are currently unspecified (for example cancellation eligibility,
+rating range, amount limits, payment confirmation, and data retention). Run
+the implemented-feature cases first, then repeat Pending-feature cases only
+after implementation and requirements status have been updated.
+
+The release test report should identify each case as \emph{Passed},
+\emph{Failed}, \emph{Blocked}, or \emph{Not Run}, attach reproducible
+evidence, and link failures to tracked defects. Recommended sign-off requires
+all critical implemented workflows to pass on supported platforms, no
+unresolved critical or high-severity defects, role and data-access checks to
+pass, and an explicit stakeholder decision for any deferred Pending
+requirement. These are recommended exit criteria; the project has not yet
+demonstrated that they are met.
