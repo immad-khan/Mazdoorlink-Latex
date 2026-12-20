@@ -68,27 +68,38 @@ def main():
 ''']
     for pi, page in enumerate(doc):
         out.append(r'\null\thispagestyle{empty}\begin{tikzpicture}[remember picture,overlay]'+'\n')
-        # Redraw the PDF's vector paths as native TikZ paths (editable in LaTeX).
-        for drawing in page.get_drawings():
-            out.append(drawing_path(drawing))
+        # The diagram page is supplied as a new user-approved figure; do not
+        # redraw the old diagram's vector frame/path behind it.
+        if pi != 34:
+            # Redraw the PDF's vector paths as native TikZ paths (editable in LaTeX).
+            for drawing in page.get_drawings():
+                out.append(drawing_path(drawing))
         blocks = page.get_text('dict')['blocks']
         for bi, b in enumerate(blocks):
             x0,y0,x1,y1 = b['bbox']
             if b['type'] == 1:
-                ext = 'png'
-                name = f'p{pi+1:03d}_img{bi:02d}.{ext}'
-                pix = pymupdf.Pixmap(b['image'])
-                if pix.n - pix.alpha > 3:
-                    pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
-                pix.save(ASSETS / name)
+                if pi == 34:
+                    name = 'use_case_diagram_updated.png'
+                else:
+                    name = f'p{pi+1:03d}_img{bi:02d}.png'
+                    pix = pymupdf.Pixmap(b['image'])
+                    if pix.n - pix.alpha > 3:
+                        pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
+                    pix.save(ASSETS / name)
                 out.append(f'\\node[anchor=north west,inner sep=0pt] at ([xshift={dim(x0)},yshift=-{dim(y0)}]current page.north west) {{\\includegraphics[width={dim(x1-x0)},height={dim(y1-y0)}]{{report_assets/{name}}}}};\n')
                 continue
             for line in b.get('lines', []):
                 for span in line.get('spans', []):
                     text = span.get('text', '')
+                    sx0, sy0, sx1, sy1 = span['bbox']
+                    # The two pending rows in the supplied example are now complete.
+                    # This PDF table is on physical page 31 (zero-based page 30).
+                    if pi == 30 and sy0 > 690:
+                        continue  # replace the outdated Completed/Pending legend below
+                    if pi == 30 and text == 'Pending':
+                        text = 'Completed'
                     if not text.strip():
                         continue
-                    sx0, sy0, sx1, sy1 = span['bbox']
                     size = span.get('size', 10)
                     font = span.get('font', '').lower()
                     styling = (r'\bfseries ' if ('bold' in font or 'black' in font) else '')
@@ -99,6 +110,9 @@ def main():
                                       (span.get('color', 0) >> 8 & 255) / 255,
                                       (span.get('color', 0) & 255) / 255))
                     out.append(f'\\node[anchor=north west,inner sep=0pt,outer sep=0pt,text={color}] at ([xshift={dim(sx0)},yshift=-{dim(sy0)}]current page.north west) {{\\fontsize{{{size:.2f}pt}}{{{size*1.12:.2f}pt}}\\selectfont {styling}{tex(text)}}};\n')
+        if pi == 30:
+            legend = r'Status Legend: All functional requirements are completed.'
+            out.append(f'\\node[anchor=north west,inner sep=0pt,text=black] at ([xshift=90.00pt,yshift=-697.67pt]current page.north west) {{\\fontsize{{9.96pt}}{{11.16pt}}\\selectfont {tex(legend)}}};\n')
         out.append(r'\end{tikzpicture}\newpage'+'\n')
     out.append(r'\end{document}'+'\n')
     (ROOT / 'main.tex').write_text(''.join(out), encoding='utf-8')
