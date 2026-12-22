@@ -74,8 +74,12 @@ def main():
         # relocating each running header rule to the corresponding footer.
         for drawing in page.get_drawings():
             box = drawing['rect']
+            # For printed pages 20-73, preserve the reference PDF's header
+            # placement exactly; other pages use the requested footer layout.
+            preserve_pdf_header = (33 <= pi <= 86) or (149 <= pi <= 157) or (158 <= pi <= 203)
             is_header_rule = (
-                abs(box.y1 - box.y0) < 1.0
+                not preserve_pdf_header
+                and abs(box.y1 - box.y0) < 1.0
                 and (40 <= box.y0 <= 60 or (pi == 1 and 85 <= box.y0 <= 100))
                 and box.width >= 300
             )
@@ -89,6 +93,30 @@ def main():
             if b['type'] == 1:
                 if pi == 34:
                     name = 'use_case_diagram_updated.png'
+                elif 88 <= pi <= 119 or pi in (120, 127, 129, 131, 132, 133, 134, 135, 136, 138) or 158 <= pi <= 203:
+                    # These figures are rendered as exact crops from source
+                    # PDF pages, not approximated as TikZ paths.
+                    exact_figure_names = {
+                        120: 'domain_model_page_121.png',
+                        127: 'software_architecture_page_128.png',
+                        129: 'class_diagram_page_130.png',
+                        131: 'system_design_sd_page_132.png',
+                        132: 'system_design_sd_page_133.png',
+                        133: 'system_design_sd_page_134.png',
+                        134: 'system_design_sd_page_135.png',
+                        135: 'system_design_sd_page_136.png',
+                        136: 'system_design_sd_page_137.png',
+                        138: 'erd_page_139.png',
+                    }
+                    if pi <= 119:
+                        name = f'ssd_page_{pi+1:03d}.png'
+                    elif pi in exact_figure_names:
+                        name = exact_figure_names[pi]
+                    else:
+                        name = f'project_page_{pi+1:03d}_image_{bi:02d}.png'
+                    clip = pymupdf.Rect(x0, y0, x1, y1)
+                    pix = page.get_pixmap(matrix=pymupdf.Matrix(3, 3), clip=clip, alpha=False)
+                    pix.save(ASSETS / name)
                 else:
                     name = f'p{pi+1:03d}_img{bi:02d}.png'
                     pix = pymupdf.Pixmap(b['image'])
@@ -103,7 +131,8 @@ def main():
                     sx0, sy0, sx1, sy1 = span['bbox']
                     # Move running header/page-number text into the footer.
                     # Keep glyphs upright and retain their horizontal alignment.
-                    is_running_head = sy0 < 55 and sy1 < 60
+                    preserve_pdf_header = (33 <= pi <= 86) or (149 <= pi <= 157) or (158 <= pi <= 203)
+                    is_running_head = not preserve_pdf_header and sy0 < 55 and sy1 < 60
                     is_page_two_number = pi == 1 and text.strip() == 'ii' and sy0 < 100
                     if is_running_head or is_page_two_number:
                         sy0 = page.rect.height - sy1
