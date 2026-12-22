@@ -20,8 +20,9 @@ def tex(s):
 def dim(x):
     return f'{x:.2f}pt'
 
-def xy(point):
-    return f'([xshift={dim(point.x)},yshift=-{dim(point.y)}]current page.north west)'
+def xy(point, mirror_height=None):
+    y = point.y if mirror_height is None else mirror_height - point.y
+    return f'([xshift={dim(point.x)},yshift=-{dim(y)}]current page.north west)'
 
 def tikz_rgb(color):
     if color is None:
@@ -29,7 +30,8 @@ def tikz_rgb(color):
     r, g, b = (round(max(0, min(1, c)) * 255) for c in color[:3])
     return f'{{rgb,255:red,{r};green,{g};blue,{b}}}'
 
-def drawing_path(drawing):
+def drawing_path(drawing, mirror_height=None):
+    """Render a PDF vector drawing; mirror_height moves a header rule to footer."""
     stroke = tikz_rgb(drawing.get('color'))
     fill = tikz_rgb(drawing.get('fill'))
     width = max(0.05, drawing.get('width') or 0.4)
@@ -37,12 +39,12 @@ def drawing_path(drawing):
     for item in drawing['items']:
         kind = item[0]
         if kind == 'l':
-            parts.append(f'{xy(item[1])}--{xy(item[2])}')
+            parts.append(f'{xy(item[1], mirror_height)}--{xy(item[2], mirror_height)}')
         elif kind == 'c':
-            parts.append(f'{xy(item[1])}..controls {xy(item[2])} and {xy(item[3])}..{xy(item[4])}')
+            parts.append(f'{xy(item[1], mirror_height)}..controls {xy(item[2], mirror_height)} and {xy(item[3], mirror_height)}..{xy(item[4], mirror_height)}')
         elif kind == 're':
             r = item[1]
-            parts.append(f'{xy(pymupdf.Point(r.x0,r.y0))}rectangle {xy(pymupdf.Point(r.x1,r.y1))}')
+            parts.append(f'{xy(pymupdf.Point(r.x0,r.y0), mirror_height)}rectangle {xy(pymupdf.Point(r.x1,r.y1), mirror_height)}')
     if not parts:
         return ''
     if drawing.get('closePath'):
@@ -68,12 +70,19 @@ def main():
 ''']
     for pi, page in enumerate(doc):
         out.append(r'\null\thispagestyle{empty}\begin{tikzpicture}[remember picture,overlay]'+'\n')
-        # The diagram page is supplied as a new user-approved figure; do not
-        # redraw the old diagram's vector frame/path behind it.
-        if pi != 34:
-            # Redraw the PDF's vector paths as native TikZ paths (editable in LaTeX).
-            for drawing in page.get_drawings():
-                out.append(drawing_path(drawing))
+        # Redraw the PDF's vector paths as native TikZ paths. This includes
+        # relocating each running header rule to the corresponding footer.
+        for drawing in page.get_drawings():
+            box = drawing['rect']
+            is_header_rule = (
+                abs(box.y1 - box.y0) < 1.0
+                and (40 <= box.y0 <= 60 or (pi == 1 and 85 <= box.y0 <= 100))
+                and box.width >= 300
+            )
+            out.append(drawing_path(
+                drawing,
+                mirror_height=page.rect.height if is_header_rule else None,
+            ))
         blocks = page.get_text('dict')['blocks']
         for bi, b in enumerate(blocks):
             x0,y0,x1,y1 = b['bbox']
@@ -92,6 +101,12 @@ def main():
                 for span in line.get('spans', []):
                     text = span.get('text', '')
                     sx0, sy0, sx1, sy1 = span['bbox']
+                    # Move running header/page-number text into the footer.
+                    # Keep glyphs upright and retain their horizontal alignment.
+                    is_running_head = sy0 < 55 and sy1 < 60
+                    is_page_two_number = pi == 1 and text.strip() == 'ii' and sy0 < 100
+                    if is_running_head or is_page_two_number:
+                        sy0 = page.rect.height - sy1
                     # The two pending rows in the supplied example are now complete.
                     # This PDF table is on physical page 31 (zero-based page 30).
                     if pi == 30 and sy0 > 690:
