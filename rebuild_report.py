@@ -53,8 +53,27 @@ def drawing_path(drawing, mirror_height=None):
     attrs = [f'draw={stroke}', f'fill={fill}', f'line width={dim(width)}']
     return f"\\path[{','.join(attrs)}] " + ' '.join(parts) + ';\n'
 
+def module_for_page(page_number):
+    """Map physical PDF page numbers to maintainable source modules."""
+    if page_number <= 14:
+        return 'frontmatter'
+    if page_number <= 28:
+        return 'chapter1_introduction'
+    if page_number <= 121:
+        return 'chapter2_requirements'
+    if page_number <= 149:
+        return 'chapter3_design'
+    if page_number <= 158:
+        return 'chapter4_development'
+    if page_number <= 204:
+        return 'chapter5_testing'
+    if page_number == 205:
+        return 'chapter6_deployment'
+    return 'backmatter'
+
 def main():
     doc = pymupdf.open(PDF)
+    module_pages = {}
     out = [r'''% Generated editable reconstruction from main (32).pdf.
 % Regenerate with: python rebuild_report.py
 % Text is editable LaTeX; raster images extracted from the PDF are in report_assets/.
@@ -70,6 +89,7 @@ def main():
 \begin{document}
 ''']
     for pi, page in enumerate(doc):
+        page_start = len(out)
         out.append(r'\null\thispagestyle{empty}\begin{tikzpicture}[remember picture,overlay]'+'\n')
         # Redraw the PDF's vector paths as native TikZ paths. This includes
         # relocating each running header rule to the corresponding footer.
@@ -159,12 +179,30 @@ def main():
             legend = r'Status Legend: All functional requirements are completed.'
             out.append(f'\\node[anchor=north west,inner sep=0pt,text=black] at ([xshift=90.00pt,yshift=-697.67pt]current page.north west) {{\\fontsize{{9.96pt}}{{11.16pt}}\\selectfont {tex(legend)}}};\n')
         out.append(r'\end{tikzpicture}\newpage'+'\n')
-    out.append(r'\end{document}'+'\n')
-    tex_source = ''.join(out)
+        module = module_for_page(pi + 1)
+        module_pages.setdefault(module, []).append(''.join(out[page_start:]))
+        del out[page_start:]
+
+    module_order = [
+        'frontmatter', 'chapter1_introduction', 'chapter2_requirements',
+        'chapter3_design', 'chapter4_development', 'chapter5_testing',
+        'chapter6_deployment', 'backmatter',
+    ]
+    chapters_dir = ROOT / 'chapters'
+    chapters_dir.mkdir(exist_ok=True)
+    all_pages_source = ''
+    input_lines = []
+    for module in module_order:
+        content = ''.join(module_pages.get(module, []))
+        (chapters_dir / f'{module}.tex').write_text(content, encoding='utf-8')
+        all_pages_source += content
+        input_lines.append(f'\\input{{chapters/{module}}}')
+
+    tex_source = ''.join(out) + '\n'.join(input_lines) + '\n' + r'\end{document}' + '\n'
     (ROOT / 'main.tex').write_text(tex_source, encoding='utf-8')
 
     # Drop stale generated images no longer referenced by the current document.
-    used_assets = set(re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^{}]+)\}', tex_source))
+    used_assets = set(re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^{}]+)\}', all_pages_source))
     for asset in ASSETS.iterdir():
         if asset.is_file() and asset.suffix.lower() in {'.png', '.jpg', '.jpeg'}:
             relative = asset.relative_to(ROOT).as_posix()
