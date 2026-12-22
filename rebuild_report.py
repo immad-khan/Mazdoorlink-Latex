@@ -4,6 +4,7 @@
 Requires PyMuPDF: python -m pip install pymupdf
 """
 from pathlib import Path
+import re
 import pymupdf
 
 ROOT = Path(__file__).resolve().parent
@@ -159,8 +160,18 @@ def main():
             out.append(f'\\node[anchor=north west,inner sep=0pt,text=black] at ([xshift=90.00pt,yshift=-697.67pt]current page.north west) {{\\fontsize{{9.96pt}}{{11.16pt}}\\selectfont {tex(legend)}}};\n')
         out.append(r'\end{tikzpicture}\newpage'+'\n')
     out.append(r'\end{document}'+'\n')
-    (ROOT / 'main.tex').write_text(''.join(out), encoding='utf-8')
-    print(f'Wrote main.tex for {len(doc)} pages; extracted image assets to {ASSETS}')
+    tex_source = ''.join(out)
+    (ROOT / 'main.tex').write_text(tex_source, encoding='utf-8')
+
+    # Drop stale generated images no longer referenced by the current document.
+    used_assets = set(re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^{}]+)\}', tex_source))
+    for asset in ASSETS.iterdir():
+        if asset.is_file() and asset.suffix.lower() in {'.png', '.jpg', '.jpeg'}:
+            relative = asset.relative_to(ROOT).as_posix()
+            if relative not in used_assets:
+                asset.unlink()
+
+    print(f'Wrote main.tex for {len(doc)} pages; synchronized image assets in {ASSETS}')
 
 if __name__ == '__main__':
     main()
