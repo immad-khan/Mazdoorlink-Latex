@@ -121,7 +121,9 @@ def main():
         page_start = len(out)
         crop_spec = REFERENCE_CROPS.get(pi + 1)
         crop_rect = pymupdf.Rect(crop_spec[1]) if crop_spec else None
-        out.append(r'\null\thispagestyle{empty}\begin{tikzpicture}[remember picture,overlay]'+'\n')
+        out.append(r'\null\thispagestyle{empty}'+'\n')
+        page_overlay = []
+        page_drawings = []
         # Redraw the PDF's vector paths as native TikZ paths. This includes
         # relocating each running header rule to the corresponding footer.
         for drawing in page.get_drawings():
@@ -137,7 +139,7 @@ def main():
                 and (40 <= box.y0 <= 60 or (pi == 1 and 85 <= box.y0 <= 100))
                 and box.width >= 300
             )
-            out.append(drawing_path(
+            page_drawings.append(drawing_path(
                 drawing,
                 mirror_height=page.rect.height if is_header_rule else None,
             ))
@@ -177,7 +179,11 @@ def main():
                     if pix.n - pix.alpha > 3:
                         pix = pymupdf.Pixmap(pymupdf.csRGB, pix)
                     pix.save(ASSETS / name)
-                out.append(f'\\node[anchor=north west,inner sep=0pt] at ([xshift={dim(x0)},yshift=-{dim(y0)}]current page.north west) {{\\includegraphics[width={dim(x1-x0)},height={dim(y1-y0)}]{{report_assets/{name}}}}};\n')
+                page_overlay.append(
+                    f'\\put({x0:.2f},{-y0:.2f}){{\\makebox(0,0)[lt]{{'
+                    f'\\includegraphics[width={dim(x1-x0)},height={dim(y1-y0)}]'
+                    f'{{report_assets/{name}}}}}}}\n'
+                )
                 continue
             for line in b.get('lines', []):
                 line_spans = line.get('spans', [])
@@ -212,20 +218,40 @@ def main():
                     styling += (r'\itshape ' if ('italic' in font or 'oblique' in font) else '')
                     if 'mono' in font or 'courier' in font:
                         styling += r'\ttfamily '
-                    color = tikz_rgb(((span.get('color', 0) >> 16 & 255) / 255,
-                                      (span.get('color', 0) >> 8 & 255) / 255,
-                                      (span.get('color', 0) & 255) / 255))
-                    out.append(f'\\node[anchor=north west,inner sep=0pt,outer sep=0pt,text={color}] at ([xshift={dim(sx0)},yshift=-{dim(sy0)}]current page.north west) {{\\fontsize{{{size:.2f}pt}}{{{size*1.12:.2f}pt}}\\selectfont {styling}{tex(text)}}};\n')
+                    rgb = ((span.get('color', 0) >> 16) & 255,
+                           (span.get('color', 0) >> 8) & 255,
+                           span.get('color', 0) & 255)
+                    # Text is laid out with native picture placements rather than
+                    # thousands of expensive TikZ nodes. Text remains editable.
+                    page_overlay.append(
+                        f'\\put({sx0:.2f},{-sy0:.2f}){{\\makebox(0,0)[lt]{{'
+                        f'\\textcolor[RGB]{{{rgb[0]},{rgb[1]},{rgb[2]}}}{{'
+                        f'\\fontsize{{{size:.2f}pt}}{{{size*1.12:.2f}pt}}'
+                        f'\\selectfont {styling}{tex(text)}}}}}}}\n'
+                    )
         if pi == 30:
             legend = r'Status Legend: All functional requirements are completed.'
-            out.append(f'\\node[anchor=north west,inner sep=0pt,text=black] at ([xshift=90.00pt,yshift=-697.67pt]current page.north west) {{\\fontsize{{9.96pt}}{{11.16pt}}\\selectfont {tex(legend)}}};\n')
+            page_overlay.append(f'\\put(90.00,-697.67){{\\makebox(0,0)[lt]{{\\textcolor[RGB]{{0,0,0}}{{\\fontsize{{9.96pt}}{{11.16pt}}\\selectfont {tex(legend)}}}}}}}\n')
         if crop_spec:
             name, coords = crop_spec
             crop = pymupdf.Rect(coords)
             pix = page.get_pixmap(matrix=pymupdf.Matrix(3, 3), clip=crop, alpha=False)
             pix.save(ASSETS / name)
-            out.append(f'\\node[anchor=north west,inner sep=0pt] at ([xshift={dim(crop.x0)},yshift=-{dim(crop.y0)}]current page.north west) {{\\includegraphics[width={dim(crop.width)},height={dim(crop.height)}]{{report_assets/{name}}}}};\n')
-        out.append(r'\end{tikzpicture}\newpage'+'\n')
+            page_overlay.append(
+                f'\\put({crop.x0:.2f},{-crop.y0:.2f}){{\\makebox(0,0)[lt]{{'
+                f'\\includegraphics[width={dim(crop.width)},height={dim(crop.height)}]'
+                f'{{report_assets/{name}}}}}}}\n'
+            )
+        drawing_source = ''.join(page_drawings)
+        if drawing_source:
+            out.append(r'\begin{tikzpicture}[remember picture,overlay]'+'\n')
+            out.append(drawing_source)
+            out.append(r'\end{tikzpicture}'+'\n')
+        if page_overlay:
+            out.append(r'\AddToShipoutPictureFG*{\AtPageUpperLeft{\setlength{\unitlength}{1pt}\begin{picture}(0,0}'+'\n')
+            out.extend(page_overlay)
+            out.append(r'\end{picture}}}'+'\n')
+        out.append(r'\newpage'+'\n')
         module = module_for_page(pi + 1)
         module_pages.setdefault(module, []).append(''.join(out[page_start:]))
         del out[page_start:]
