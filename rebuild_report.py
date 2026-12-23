@@ -230,6 +230,59 @@ def main():
         module_pages.setdefault(module, []).append(''.join(out[page_start:]))
         del out[page_start:]
 
+    # Supplement the source PDF's brief deployment section with an editable,
+    # clearly prospective Google Play release plan. It does not claim that the
+    # developer account, listing, review, or publication is complete.
+    play_deployment = r'''\newgeometry{a4paper,margin=1in}
+\pagestyle{plain}
+\section*{6.3 Google Play Store Deployment Plan}
+\addcontentsline{toc}{section}{6.3 Google Play Store Deployment Plan}
+
+This section documents the planned route for distributing MazdoorLink through Google Play. At the time this report was prepared, the developer-account setup had been started, but the account, store listing, review, and public release had not been completed. The application must therefore be treated as \textbf{not yet published}. The steps below are a deployment plan, not evidence of a completed release.
+
+\subsection*{6.3.1 Release prerequisites}
+Before creating a production release, the project team should prepare and verify the following:
+\begin{itemize}
+  \item A release-ready Android build generated from the final, tested source code, with a unique application ID, version name, and increasing version code.
+  \item A signed Android App Bundle (AAB) built using the project's release configuration. Signing credentials and upload keys must be stored securely and must not be included in the repository or report.
+  \item A working backend and production configuration, if the application depends on remote APIs; production endpoints, authentication, and error handling should be checked before submission.
+  \item A public privacy-policy URL and accurate declarations for data collection, permissions, ads, and any third-party SDKs. These declarations must match the actual application behavior.
+  \item Store-listing materials: application name, concise and full descriptions, app icon, feature graphic, and genuine screenshots captured from the release candidate.
+  \item A developer account with the correct individual or organization ownership details. Account verification and any Play Console prerequisites must be completed by the account owner.
+\end{itemize}
+
+\subsection*{6.3.2 Planned publication workflow}
+The release workflow is staged so that problems can be found before any public availability. Console labels and requirements can change; the publisher should follow the current instructions shown in Play Console.
+
+\begin{center}
+\begin{tikzpicture}[x=1pt,y=1pt]
+  \tikzstyle{step}=[draw=blue!65,fill=blue!5,rounded corners=3pt,align=center,text width=115pt,minimum height=37pt,font=\small]
+  \tikzstyle{arr}=[draw=blue!70,line width=1pt,->]
+  \node[step] (a) at (0,0) {Prepare and test\release build};
+  \node[step] (b) at (160,0) {Complete developer\account setup};
+  \node[step] (c) at (320,0) {Create app and\store listing};
+  \node[step] (d) at (320,-72) {Complete policy,\content, and data forms};
+  \node[step] (e) at (160,-72) {Upload AAB and\test privately};
+  \node[step] (f) at (0,-72) {Submit for review\when ready};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (e)--(f);
+\end{tikzpicture}
+\end{center}
+\begin{center}\small Figure 6.1: Proposed Google Play deployment workflow (planned; not completed).\end{center}
+
+\subsection*{6.3.3 Testing, review, and release gate}
+After the account and application entry are ready, the publisher should upload the signed AAB to an appropriate testing track and install it on supported devices. Testers should check sign-in and account recovery, worker/employer flows, network interruptions, permissions, navigation, and the main backend-dependent tasks. Any issue affecting security, privacy, data integrity, or a core user journey is a release blocker.
+
+Before submission, review the listing and all declarations against the actual build. Confirm that screenshots represent the real application and do not imply unavailable features. The account owner should submit the release for Play review only after testing and required console tasks are complete. Review approval is not guaranteed; if Google requests changes, resolve them, upload a corrected build where needed, and resubmit. A production rollout should occur only after explicit approval and publisher authorization. \textbf{No production rollout or public availability is claimed in this report.}
+
+\subsection*{6.3.4 Post-release maintenance plan}
+If the application is approved and later published, the team should monitor crash and quality reports, user feedback, backend availability, and policy notices. Defects should be triaged and corrected in a new, tested release with an increased version code. Keep the privacy policy, store listing, and data-safety declarations aligned with each release. Retain a record of the submitted build and release notes, but never publish signing secrets, personal account data, or private tester information in project documentation.
+
+\subsection*{6.3.5 Evidence to add when deployment is actually performed}
+The final report may be updated with dated, redacted evidence after each milestone: (1) account setup or verification completion, (2) app dashboard and completed store-listing checklist, (3) testing-track build and test results, and (4) review decision and rollout status. Screenshots must hide email addresses, personal identity details, payment information, access tokens, and private tester data. Until that evidence exists, the milestone should be labelled \textit{pending} rather than complete or live.
+\restoregeometry
+'''
+    module_pages.setdefault('chapter6_deployment', []).append(play_deployment)
+
     module_order = [
         'frontmatter', 'chapter1_introduction', 'chapter2_requirements',
         'chapter3_design', 'chapter4_development', 'chapter5_testing',
