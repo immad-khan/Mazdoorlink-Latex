@@ -12,6 +12,14 @@ PDF = ROOT / 'main (32).pdf'
 ASSETS = ROOT / 'report_assets'
 ASSETS.mkdir(exist_ok=True)
 
+# These three items are kept as high-resolution source-PDF crops because the
+# PDF's table/chart styling is not faithfully reproduced by the generic TikZ pass.
+REFERENCE_CROPS = {
+    20: ('table_1_1_reference.png', (90.0, 136.0, 523.3, 382.0)),
+    26: ('figure_1_1_reference.png', (90.0, 400.0, 523.3, 623.0)),
+    28: ('figure_1_2_reference.png', (90.0, 284.0, 523.3, 553.0)),
+}
+
 def tex(s):
     repl = {'\\': r'\textbackslash{}', '{': r'\{', '}': r'\}', '$': r'\$',
             '&': r'\&', '#': r'\#', '%': r'\%', '_': r'\_', '^': r'\textasciicircum{}',
@@ -53,6 +61,27 @@ def drawing_path(drawing, mirror_height=None):
     attrs = [f'draw={stroke}', f'fill={fill}', f'line width={dim(width)}']
     return f"\\path[{','.join(attrs)}] " + ' '.join(parts) + ';\n'
 
+HEADING_RE = re.compile(
+    r'^\s*(?:Chapter\s+\d+|\d+\.\d+(?:\.\d+)?\s+[A-Z]|\d+\s+[A-Z]|'
+    r'Use Case\s+\d+\s*:|UC-\d{2}\s*:|SSD\s+\d+\s*:|'
+    r'Sequence Diagram\s+\d+|UI Screen\s+\d+\s*:|Snippet\s+\d+\s*:|'
+    r'(?:Figure|Table)\s+[\d.]+\s*:|'
+    r'(?:Table of Contents|List of Tables|List of Figures|Bibliography|'
+    r'Approval Certificate|Acknowledgements|Dedication|Declaration|'
+    r'Requirements Specification and Analysis|System Design|Software Development|'
+    r'Software Testing|Introduction|Executive Summary)\s*$)',
+    re.IGNORECASE,
+)
+FIELD_HEADING_RE = re.compile(
+    r'^\s*(?:Use Case ID|Use Case Name|Created By|Date Created|Date Updated|'
+    r'Actors|Description|Trigger|Preconditions|Postconditions|Post Conditions|'
+    r'Normal Flow|Alternative Flows|Alternative Flow|Exceptions|Actor|System)\s*:?$',
+    re.IGNORECASE,
+)
+
+def is_heading_line(text, size):
+    return size >= 12.5 or bool(HEADING_RE.match(text)) or bool(FIELD_HEADING_RE.match(text))
+
 def module_for_page(page_number):
     """Map physical PDF page numbers to maintainable source modules."""
     if page_number <= 14:
@@ -90,14 +119,18 @@ def main():
 ''']
     for pi, page in enumerate(doc):
         page_start = len(out)
+        crop_spec = REFERENCE_CROPS.get(pi + 1)
+        crop_rect = pymupdf.Rect(crop_spec[1]) if crop_spec else None
         out.append(r'\null\thispagestyle{empty}\begin{tikzpicture}[remember picture,overlay]'+'\n')
         # Redraw the PDF's vector paths as native TikZ paths. This includes
         # relocating each running header rule to the corresponding footer.
         for drawing in page.get_drawings():
             box = drawing['rect']
+            if crop_rect is not None and box.intersects(crop_rect):
+                continue
             # For printed pages 20-73, preserve the reference PDF's header
             # placement exactly; other pages use the requested footer layout.
-            preserve_pdf_header = (33 <= pi <= 86) or (149 <= pi <= 157) or (158 <= pi <= 203)
+            preserve_pdf_header = (1 <= pi <= 13) or (33 <= pi <= 203)
             is_header_rule = (
                 not preserve_pdf_header
                 and abs(box.y1 - box.y0) < 1.0
@@ -147,14 +180,22 @@ def main():
                 out.append(f'\\node[anchor=north west,inner sep=0pt] at ([xshift={dim(x0)},yshift=-{dim(y0)}]current page.north west) {{\\includegraphics[width={dim(x1-x0)},height={dim(y1-y0)}]{{report_assets/{name}}}}};\n')
                 continue
             for line in b.get('lines', []):
-                for span in line.get('spans', []):
+                line_spans = line.get('spans', [])
+                line_text = ''.join(span.get('text', '') for span in line_spans).strip()
+                line_size = max((span.get('size', 10) for span in line_spans), default=10)
+                line_y0 = line.get('bbox', (0, 999, 0, 0))[1]
+                preserve_pdf_header = (1 <= pi <= 13) or (33 <= pi <= 203)
+                is_heading = is_heading_line(line_text, line_size) or (preserve_pdf_header and line_y0 < 55)
+                for span in line_spans:
                     text = span.get('text', '')
                     sx0, sy0, sx1, sy1 = span['bbox']
+                    if crop_rect is not None and pymupdf.Rect(sx0, sy0, sx1, sy1).intersects(crop_rect):
+                        continue
                     # Move running header/page-number text into the footer.
                     # Keep glyphs upright and retain their horizontal alignment.
-                    preserve_pdf_header = (33 <= pi <= 86) or (149 <= pi <= 157) or (158 <= pi <= 203)
+                    preserve_pdf_header = (1 <= pi <= 13) or (33 <= pi <= 203)
                     is_running_head = not preserve_pdf_header and sy0 < 55 and sy1 < 60
-                    is_page_two_number = pi == 1 and text.strip() == 'ii' and sy0 < 100
+                    is_page_two_number = (not preserve_pdf_header) and pi == 1 and text.strip() == 'ii' and sy0 < 100
                     if is_running_head or is_page_two_number:
                         sy0 = page.rect.height - sy1
                     # The two pending rows in the supplied example are now complete.
@@ -167,7 +208,7 @@ def main():
                         continue
                     size = span.get('size', 10)
                     font = span.get('font', '').lower()
-                    styling = (r'\bfseries ' if ('bold' in font or 'black' in font) else '')
+                    styling = (r'\bfseries ' if ('bold' in font or 'black' in font or is_heading) else '')
                     styling += (r'\itshape ' if ('italic' in font or 'oblique' in font) else '')
                     if 'mono' in font or 'courier' in font:
                         styling += r'\ttfamily '
@@ -178,6 +219,12 @@ def main():
         if pi == 30:
             legend = r'Status Legend: All functional requirements are completed.'
             out.append(f'\\node[anchor=north west,inner sep=0pt,text=black] at ([xshift=90.00pt,yshift=-697.67pt]current page.north west) {{\\fontsize{{9.96pt}}{{11.16pt}}\\selectfont {tex(legend)}}};\n')
+        if crop_spec:
+            name, coords = crop_spec
+            crop = pymupdf.Rect(coords)
+            pix = page.get_pixmap(matrix=pymupdf.Matrix(3, 3), clip=crop, alpha=False)
+            pix.save(ASSETS / name)
+            out.append(f'\\node[anchor=north west,inner sep=0pt] at ([xshift={dim(crop.x0)},yshift=-{dim(crop.y0)}]current page.north west) {{\\includegraphics[width={dim(crop.width)},height={dim(crop.height)}]{{report_assets/{name}}}}};\n')
         out.append(r'\end{tikzpicture}\newpage'+'\n')
         module = module_for_page(pi + 1)
         module_pages.setdefault(module, []).append(''.join(out[page_start:]))
