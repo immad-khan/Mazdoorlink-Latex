@@ -250,7 +250,7 @@ def main():
         if page_overlay:
             out.append(r'\AddToShipoutPictureFG*{\AtPageUpperLeft{\setlength{\unitlength}{1pt}\begin{picture}(0,0)'+'\n')
             out.extend(page_overlay)
-            out.append(r'\end{picture}}}'+'\n')
+            out.append(r'\end{picture}}'+'\n')
         out.append(r'\newpage'+'\n')
         module = module_for_page(pi + 1)
         module_pages.setdefault(module, []).append(''.join(out[page_start:]))
