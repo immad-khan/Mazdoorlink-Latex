@@ -248,7 +248,7 @@ def main():
             out.append(drawing_source)
             out.append(r'\end{tikzpicture}'+'\n')
         if page_overlay:
-            out.append(r'\AddToShipoutPictureFG*{\AtPageUpperLeft{\setlength{\unitlength}{1pt}\begin{picture}(0,0}'+'\n')
+            out.append(r'\AddToShipoutPictureFG*{\AtPageUpperLeft{\setlength{\unitlength}{1pt}\begin{picture}(0,0)'+'\n')
             out.extend(page_overlay)
             out.append(r'\end{picture}}}'+'\n')
         out.append(r'\newpage'+'\n')
@@ -259,7 +259,7 @@ def main():
     # Supplement the source PDF's brief deployment section with an editable,
     # clearly prospective Google Play release plan. It does not claim that the
     # developer account, listing, review, or publication is complete.
-    play_deployment = r'''\newgeometry{a4paper,margin=1in}
+    play_deployment = r'''\newgeometry{margin=1in}
 \pagestyle{plain}
 \section*{6.3 Google Play Store Deployment Plan}
 \addcontentsline{toc}{section}{6.3 Google Play Store Deployment Plan}
