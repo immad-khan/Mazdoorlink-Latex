@@ -250,7 +250,7 @@ def main():
         if page_overlay:
             out.append(r'\AddToShipoutPictureFG*{\AtPageUpperLeft{\setlength{\unitlength}{1pt}\begin{picture}(0,0)'+'\n')
             out.extend(page_overlay)
-            out.append(r'\end{picture}}'+'\n')
+            out.append(r'\end{picture}}}'+'\n')
         out.append(r'\newpage'+'\n')
         module = module_for_page(pi + 1)
         module_pages.setdefault(module, []).append(''.join(out[page_start:]))
@@ -282,14 +282,15 @@ The release workflow is staged so that problems can be found before any public a
 
 \begin{center}
 \begin{tikzpicture}[x=1pt,y=1pt]
-  \node[draw=blue!65,fill=blue!5,rounded corners=3pt,align=center,text width=115pt,minimum height=37pt,font=\small] (a) at (0,0) {\shortstack{Prepare and test\\release build}};
-  \node[draw=blue!65,fill=blue!5,rounded corners=3pt,align=center,text width=115pt,minimum height=37pt,font=\small] (b) at (160,0) {\shortstack{Complete developer\\account setup}};
-  \node[draw=blue!65,fill=blue!5,rounded corners=3pt,align=center,text width=115pt,minimum height=37pt,font=\small] (c) at (320,0) {\shortstack{Create app and\\store listing}};
-  \node[draw=blue!65,fill=blue!5,rounded corners=3pt,align=center,text width=115pt,minimum height=37pt,font=\small] (d) at (320,-72) {\shortstack{Complete policy,\\content, and data forms}};
-  \node[draw=blue!65,fill=blue!5,rounded corners=3pt,align=center,text width=115pt,minimum height=37pt,font=\small] (e) at (160,-72) {\shortstack{Upload AAB and\\test privately}};
-  \node[draw=blue!65,fill=blue!5,rounded corners=3pt,align=center,text width=115pt,minimum height=37pt,font=\small] (f) at (0,-72) {\shortstack{Submit for review\\when ready}};
-  \draw[draw=blue!70,line width=1pt,->] (a)--(b); \draw[draw=blue!70,line width=1pt,->] (b)--(c);
-  \draw[draw=blue!70,line width=1pt,->] (c)--(d); \draw[draw=blue!70,line width=1pt,->] (d)--(e); \draw[draw=blue!70,line width=1pt,->] (e)--(f);
+  \tikzstyle{step}=[draw=blue!65,fill=blue!5,rounded corners=3pt,align=center,text width=115pt,minimum height=37pt,font=\small]
+  \tikzstyle{arr}=[draw=blue!70,line width=1pt,->]
+  \node[step] (a) at (0,0) {Prepare and test\release build};
+  \node[step] (b) at (160,0) {Complete developer\account setup};
+  \node[step] (c) at (320,0) {Create app and\store listing};
+  \node[step] (d) at (320,-72) {Complete policy,\content, and data forms};
+  \node[step] (e) at (160,-72) {Upload AAB and\test privately};
+  \node[step] (f) at (0,-72) {Submit for review\when ready};
+  \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (e)--(f);
 \end{tikzpicture}
 \end{center}
 \begin{center}\small Figure 6.1: Proposed Google Play deployment workflow (planned; not completed).\end{center}
