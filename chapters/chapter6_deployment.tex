@@ -20,29 +20,81 @@ The deployment process has two related parts. First, the application must be con
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[every node/.style={font=\small},
-  box/.style={draw=blue!65, fill=blue!6, rounded corners=3pt, align=center,
-              minimum width=32mm, minimum height=12mm},
-  service/.style={draw=green!55!black, fill=green!7, rounded corners=3pt,
-                  align=center, minimum width=34mm, minimum height=12mm},
-  arrow/.style={->, >=stealth, thick, draw=black!65}]
-  \node[box] (dev) at (0,0) {Development team\\and source repository};
-  \node[box] (build) at (4,0) {Flutter release build\\signed AAB};
-  \node[box] (play) at (8,0) {Google Play\\Console};
-  \node[box] (user) at (12,0) {Worker and employer\\Android devices};
-  \node[service] (auth) at (8,-2.2) {Firebase\\Authentication};
-  \node[service] (firestore) at (4,-2.2) {Cloud\\Firestore};
-  \node[service] (cloudinary) at (12,-2.2) {Cloudinary\\media storage};
-  \draw[arrow] (dev)--node[above,align=center]{compile and sign}(build);
-  \draw[arrow] (build)--node[above,align=center]{upload and test}(play);
-  \draw[arrow] (play)--node[above,align=center]{approved release}(user);
-  \draw[arrow] (user)--(auth);
-  \draw[arrow] (user)--(firestore);
-  \draw[arrow] (user)--(cloudinary);
-  \draw[arrow,dashed] (auth)--(firestore);
-\end{tikzpicture}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  box/.style={draw, line width=0.9pt, fill=white, align=center,
+              text width=36mm, minimum height=19mm, inner sep=2pt},
+  flow/.style={-{Stealth[length=2.6mm,width=2.2mm]}, line width=0.9pt},
+  dep/.style={flow, dashed},
+  lbl/.style={font=\sffamily\footnotesize, align=center, fill=white, inner sep=2pt},
+  boundary/.style={draw, line width=0.8pt, dash pattern=on 1pt off 2pt},
+  blabel/.style={font=\sffamily\scriptsize\bfseries, anchor=south west, inner sep=3pt},
+  head/.style={rotate=90, text=white, font=\sffamily\footnotesize\bfseries},
+]
+
+% ---------- Layers ----------
+\foreach \yt/\yb/\name in {1.40/-1.40/DELIVERY,
+                           -1.95/-4.55/CLIENT,
+                           -5.75/-9.05/BACKEND}{
+  \draw[line width=0.6pt] (-2.95,\yt) rectangle (13.75,\yb);
+  \fill (-2.95,\yt) rectangle (-2.35,\yb);
+  \node[head] at (-2.65,{(\yt+\yb)/2}) {\name};
+}
+
+% ---------- Components ----------
+\node[box] (dev) at (0,0)
+  {\textbf{Source Repository}\\[2pt]\footnotesize Development team};
+\node[box] (build) at (5.7,0)
+  {\textbf{Release Build}\\[2pt]\footnotesize Flutter toolchain\\ {[Signed AAB]}};
+\node[box] (play) at (11.4,0)
+  {\textbf{Google Play Console}\\[2pt]\footnotesize Testing, review\\ and release};
+
+\node[box, text width=50mm, line width=1.6pt] (app) at (5.7,-3.25)
+  {\textbf{MazdoorLink Android App}\\[2pt]\footnotesize Worker and employer devices\\ {[Flutter client]}};
+
+\node[box] (auth) at (0,-7.25)
+  {\textbf{Firebase\\ Authentication}\\[2pt]\footnotesize Sign-in and identity};
+\node[box] (store) at (5.7,-7.25)
+  {\textbf{Cloud Firestore}\\[2pt]\footnotesize Application data\\ {[NoSQL database]}};
+\node[box] (media) at (11.4,-7.25)
+  {\textbf{Cloudinary}\\[2pt]\footnotesize Media storage};
+
+% ---------- Service boundaries ----------
+\draw[boundary] (-2.10,-6.00) rectangle (7.80,-8.90);
+\node[blabel] at (-2.10,-8.90) {FIREBASE PRODUCTION PROJECT};
+\draw[boundary] (9.30,-6.00) rectangle (13.50,-8.90);
+\node[blabel] at (9.30,-8.90) {THIRD-PARTY SERVICE};
+
+% ---------- Delivery flow ----------
+\draw[flow] (dev) -- node[lbl,above]{compile\\ and sign} (build);
+\draw[flow] (build) -- node[lbl,above]{upload\\ and test} (play);
+% If public release is still pending, add "dash dot" to this arrow
+% and change the label below to {release (pending)}.
+\draw[flow] (play.south) |- (app.east);
+\node[lbl, anchor=east] at (11.30,-1.675) {approved release};
+
+% ---------- Runtime calls ----------
+\draw[flow] ([xshift=-18mm]app.south) -- ++(0,-7.5mm) -| (auth.north);
+\draw[flow] (app.south) -- (store.north);
+\draw[flow] ([xshift=18mm]app.south) -- ++(0,-7.5mm) -| (media.north);
+\node[lbl] at (0,-5.35) {sign in};
+\node[lbl] at (5.7,-5.35) {read / write data};
+\node[lbl] at (11.4,-5.35) {upload / view media};
+\draw[dep] (auth) -- node[lbl,above]{user\\ identity} (store);
+
+% ---------- Legend ----------
+\begin{scope}[font=\sffamily\footnotesize]
+  \draw[flow] (-2.95,-9.55) -- ++(0.9,0) node[right]{Deployment / runtime flow};
+  \draw[dep] (3.6,-9.55) -- ++(0.9,0) node[right]{Identity dependency};
+  \draw[boundary] (9.6,-9.75) rectangle ++(0.9,0.4);
+  \node[right] at (10.5,-9.55) {Service boundary};
+\end{scope}
+\end{tikzpicture}%
+}
 \caption{MazdoorLink deployment and runtime architecture}
 \end{figure}
+
 
 \section*{6.2 Deployment Prerequisites}
 \addcontentsline{toc}{section}{6.2 Deployment Prerequisites}
@@ -62,6 +114,29 @@ Before a production release is created, the following prerequisites must be sati
 \addcontentsline{toc}{section}{6.3 Google Play Console Account Setup}
 
 The account setup stage establishes the publisher identity and the information Google requires before an application can be released. The available evidence shows the following setup sequence.
+
+The newer account-status screenshots show that onboarding is still in progress: Play Console displays identity verification as pending and lists additional account tasks that must be completed before publishing. The trader-status screen confirms that the trader declaration was saved, while also directing the publisher to complete the related app-content declaration. These account-level steps are prerequisites; they do not represent an uploaded application build or a store release.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{chapter6-images/account status.png}
+\caption{Play Console account status showing identity verification and remaining setup actions}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{chapter6-images/developer-account.png}
+    \par\smallskip\textit{(a) Outstanding developer-account tasks}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{chapter6-images/trader-status.png}
+    \par\smallskip\textit{(b) Trader declaration saved}
+\end{minipage}
+\caption{Additional developer-account verification and trader-status evidence}
+\end{figure}
 
 \begin{figure}[htbp]
 \centering
@@ -220,11 +295,13 @@ The supplied screenshots document account creation, publisher information, conta
 \hline
 \textbf{Milestone} & \textbf{Status} & \textbf{Required evidence} \\
 \hline
-Developer account and profile setup & Evidence available & Redacted Play Console screenshots \\
+Developer account and profile setup & In progress & Identity verification and account tasks remain \\
+\hline
+Trader-status declaration & Saved; app-content follow-up remains & Play Console declaration screen \\
 \hline
 Payment profile setup & Evidence available & Redacted payment-profile screenshot \\
 \hline
-Application entry and category & Evidence available & App registration screenshot \\
+Application entry and category & Partial evidence & Category screenshot; release setup not shown \\
 \hline
 Signed release AAB uploaded & Pending & Play Console release-track screenshot \\
 \hline
