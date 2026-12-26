@@ -3,16 +3,29 @@
 % Diagrams are editable TikZ figures documenting the complete deployment path.
 
 \newpage
-\newgeometry{a4paper,margin=1in}
-\pagestyle{plain}
+\newgeometry{a4paper,left=90pt,right=72pt,top=75pt,bottom=45pt}
+\pagestyle{empty}
+\newcount\deploymentFirstPage
+\deploymentFirstPage=\value{page}
+\AddToShipoutPictureFG{%
+  \AtPageUpperLeft{%
+    \setlength{\unitlength}{1pt}%
+    \put(90,-49.78){\linethickness{0.40pt}\line(1,0){433.28}}%
+    \ifnum\value{page}=\deploymentFirstPage\relax
+    \else
+      \put(90,-35.91){\makebox(0,0)[lt]{%
+        \textcolor[RGB]{0,0,0}{\fontsize{11.96pt}{13.39pt}\selectfont\bfseries Software Deployment}}}%
+    \fi
+    \put(505,-35.91){\makebox(0,0)[lt]{%
+      \textcolor[RGB]{0,0,0}{\fontsize{11.96pt}{13.39pt}\selectfont\bfseries\thepage}}}%
+  }%
+}
 
-\begin{center}
-    {\LARGE\bfseries Chapter 6}\\[0.25cm]
-    {\Large\bfseries Software Deployment}
-\end{center}
-
-\section*{6.1 Deployment Overview}
+\noindent{\fontsize{24.79pt}{27.76pt}\selectfont\bfseries Chapter 6\par}
+\vspace{52pt}
+\noindent{\fontsize{17.22pt}{19.28pt}\selectfont\bfseries 6.1 Deployment Overview\par}
 \addcontentsline{toc}{section}{6.1 Deployment Overview}
+\vspace{16pt}
 
 MazdoorLink is a Flutter-based mobile application that connects workers and employers. The mobile client is packaged as an Android release build and distributed through Google Play, while the application services use the managed Firebase platform. Firebase Authentication provides identity management, Cloud Firestore stores application data, and Cloudinary is used for media storage where required by the application. This chapter describes the complete path from a tested source build to a controlled store release.
 
@@ -96,7 +109,8 @@ The deployment process has two related parts. First, the application must be con
 \end{figure}
 
 
-\section*{6.2 Deployment Prerequisites}
+\par\vspace{12pt}
+\noindent{\fontsize{17.22pt}{19.28pt}\selectfont\bfseries 6.2 Deployment Prerequisites\par}
 \addcontentsline{toc}{section}{6.2 Deployment Prerequisites}
 
 Before a production release is created, the following prerequisites must be satisfied:
@@ -110,7 +124,8 @@ Before a production release is created, the following prerequisites must be sati
     \item Store screenshots must be captured from the release candidate and must show real, available features. Mock screens or unreleased functionality must not be presented as production evidence.
 \end{enumerate}
 
-\section*{6.3 Google Play Console Account Setup}
+\par\vspace{12pt}
+\noindent{\fontsize{17.22pt}{19.28pt}\selectfont\bfseries 6.3 Google Play Console Account Setup\par}
 \addcontentsline{toc}{section}{6.3 Google Play Console Account Setup}
 
 The account setup stage establishes the publisher identity and the information Google requires before an application can be released. The available evidence shows the following setup sequence.
@@ -187,7 +202,8 @@ The contact email and telephone number should remain accessible after submission
 \caption{Terms acceptance and public developer profile}
 \end{figure}
 
-\section*{6.4 Payment Profile and Application Registration}
+\par\vspace{12pt}
+\noindent{\fontsize{17.22pt}{19.28pt}\selectfont\bfseries 6.4 Payment Profile and Application Registration\par}
 \addcontentsline{toc}{section}{6.4 Payment Profile and Application Registration}
 
 The payment profile is a publisher-account requirement and is separate from the application source code. Payment details must be entered only by the authorized account owner in the secure Play Console interface. This report records the navigation path but does not reproduce private financial information.
@@ -215,7 +231,8 @@ After the publisher account is ready, a new application entry is created in Play
 \caption{Application category selection in Google Play Console}
 \end{figure}
 
-\section*{6.5 Release Build and Upload Process}
+\par\vspace{12pt}
+\noindent{\fontsize{17.22pt}{19.28pt}\selectfont\bfseries 6.5 Release Build and Upload Process\par}
 \addcontentsline{toc}{section}{6.5 Release Build and Upload Process}
 
 The release artifact is an Android App Bundle rather than a debug APK. The following sequence should be followed for each release:
@@ -231,36 +248,71 @@ The release artifact is an Android App Bundle rather than a debug APK. The follo
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[every node/.style={font=\small},
-  stagebox/.style={draw=blue!65, fill=blue!6, rounded corners=3pt, align=center,
-               text width=27mm, minimum height=14mm},
-  gatebox/.style={draw=orange!75!black, fill=orange!10, rounded corners=3pt,
-               align=center, inner sep=2pt, text width=24mm},
-  arrow/.style={->, >=stealth, thick, draw=black!65}]
-  \node[stagebox] (source) at (0,0) {Freeze tested\\source code};
-  \node[stagebox] (config) at (3.3,0) {Select production\\configuration};
-  \node[stagebox] (bundle) at (6.6,0) {Build and sign\\AAB};
-  \node[stagebox] (upload) at (6.6,-2.0) {Upload to\\testing track};
-  \node[gatebox] (pass) at (3.3,-2.0) {Testing\\passed?};
-  \node[stagebox] (release) at (0,-2.0) {Promote to\\production};
-  \node[stagebox] (fix) at (3.3,-4.0) {Fix defects and\\upload new version};
-  \draw[arrow] (source)--(config)--(bundle)--(upload);
-  \draw[arrow] (upload)--(pass);
-  \draw[arrow] (pass)--node[above]{yes}(release);
-  \draw[arrow] (pass)--node[right]{no}(fix);
-  \draw[arrow] (fix)|-(bundle);
-\end{tikzpicture}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  task/.style={draw, line width=0.9pt, rounded corners=4pt, fill=white, align=center,
+               text width=38mm, minimum height=17mm, inner sep=2pt},
+  gate/.style={draw, line width=0.9pt, diamond, aspect=2.1, fill=white, align=center,
+               inner sep=0pt, font=\sffamily\small\bfseries},
+  flow/.style={-{Stealth[length=2.6mm,width=2.2mm]}, line width=0.9pt},
+  rework/.style={flow, dashed},
+  lbl/.style={font=\sffamily\footnotesize, inner sep=3pt},
+  head/.style={rotate=90, text=white, font=\sffamily\footnotesize\bfseries},
+]
+
+% ---------- Lanes ----------
+\foreach \yt/\yb/\name in {1.35/-1.35/BUILD, -1.95/-6.75/TEST \& RELEASE}{
+  \draw[line width=0.6pt] (-2.95,\yt) rectangle (13.75,\yb);
+  \fill (-2.95,\yt) rectangle (-2.35,\yb);
+  \node[head] at (-2.65,{(\yt+\yb)/2}) {\name};
+}
+
+% ---------- Activities ----------
+\node[task] (source) at (1.05,0) {\textbf{Freeze}\\ tested source code};
+\node[task] (config) at (5.75,0) {\textbf{Select}\\ production configuration};
+\node[task] (bundle) at (10.45,0) {\textbf{Build and sign}\\ AAB};
+\node[task] (upload) at (10.45,-3.35) {\textbf{Upload}\\ to testing track};
+\node[gate] (pass) at (5.75,-3.35) {Testing\\ passed?};
+\node[task] (release) at (1.05,-3.35) {\textbf{Promote}\\ to production};
+\node[task] (fix) at (5.75,-5.65) {\textbf{Fix defects}\\ and upload new version};
+
+% ---------- Start and end ----------
+\fill (-1.85,0) circle (1.8mm);
+\draw[line width=0.9pt] (-1.85,-3.35) circle (2.4mm);
+\fill (-1.85,-3.35) circle (1.4mm);
+
+% ---------- Flow ----------
+\draw[flow] (-1.67,0) -- (source);
+\draw[flow] (source) -- (config);
+\draw[flow] (config) -- (bundle);
+\draw[flow] (bundle) -- (upload);
+\draw[flow] (upload) -- (pass);
+\draw[flow] (pass) -- node[lbl,above]{yes} (release);
+\draw[flow] (release) -- (-1.61,-3.35);
+\draw[rework] (pass) -- node[lbl,right]{no} (fix);
+\draw[rework] (fix.east) -- (13.15,-5.65) |- (bundle.east);
+
+% ---------- Legend ----------
+\begin{scope}[font=\sffamily\footnotesize]
+  \draw[flow] (-2.95,-7.25) -- ++(0.9,0) node[right]{Release path};
+  \draw[rework] (2.2,-7.25) -- ++(0.9,0) node[right]{Rework loop};
+\end{scope}
+\end{tikzpicture}%
+}
 \caption{Release-build and testing-track gate}
 \end{figure}
 
-\section*{6.6 Store Listing and Policy Declarations}
+\par\vspace{12pt}
+\noindent{\fontsize{17.22pt}{19.28pt}\selectfont\bfseries 6.6 Store Listing and Policy Declarations\par}
 \addcontentsline{toc}{section}{6.6 Store Listing and Policy Declarations}
 
 The store listing is part of deployment because it determines how users understand and access the system. It should contain the application title, short description, full description, icon, feature graphic, screenshots, contact details, privacy-policy URL, content rating, target audience, and data-safety declarations. These details must describe MazdoorLink accurately: worker and employer workflows, account creation, job posting, job discovery, communication, job tracking, and completion.
 
 The publisher must compare each declaration with the actual release build. In particular, the data-safety form should account for authentication identifiers, profile information, job data, messages or communication data, uploaded media, diagnostics, and any data shared with Firebase or Cloudinary. The exact declaration depends on the final implementation and must be completed by the project owner after reviewing the production configuration.
 
-\section*{6.7 Review, Rollout, and Post-Release Monitoring}
+\par\vspace{12pt}
+\noindent{\fontsize{17.22pt}{19.28pt}\selectfont\bfseries 6.7 Review, Rollout, and Post-Release Monitoring\par}
 \addcontentsline{toc}{section}{6.7 Review, Rollout, and Post-Release Monitoring}
 
 The release should first be submitted through a private testing track. After testers confirm the critical workflows, the publisher may submit the application for Google Play review. Review approval is controlled by Google and is not guaranteed. If Google requests a change, the team must update the source, increment the version code, rebuild and retest the AAB, and submit the corrected release.
@@ -269,22 +321,57 @@ After approval, the publisher should use a staged rollout where available. Crash
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[every node/.style={font=\small},
-  item/.style={draw=green!55!black, fill=green!7, rounded corners=3pt, align=center,
-               text width=31mm, minimum height=13mm},
-  arrow/.style={->, >=stealth, thick, draw=black!65}]
-  \node[item] (internal) at (0,0) {Internal testing\\and smoke test};
-  \node[item] (closed) at (3.8,0) {Closed testing\\with selected testers};
-  \node[item] (review) at (7.6,0) {Play review\\submission};
-  \node[item] (rollout) at (11.4,0) {Staged production\\rollout};
-  \node[item] (monitor) at (11.4,-2.0) {Monitor quality,\\security, and feedback};
-  \draw[arrow] (internal)--(closed)--(review)--(rollout)--(monitor);
-  \draw[arrow] (monitor) |- node[pos=.25,below]{new release when required} (internal);
-\end{tikzpicture}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  task/.style={draw, line width=0.9pt, rounded corners=4pt, fill=white, align=center,
+               text width=36mm, minimum height=17mm, inner sep=2pt},
+  flow/.style={-{Stealth[length=2.6mm,width=2.2mm]}, line width=0.9pt},
+  feedback/.style={flow, dashed},
+  lbl/.style={font=\sffamily\footnotesize, inner sep=3pt},
+  num/.style={circle, fill=black, text=white, inner sep=0pt, minimum size=6mm,
+              font=\sffamily\footnotesize\bfseries},
+  head/.style={rotate=90, text=white, font=\sffamily\footnotesize\bfseries},
+]
+
+% ---------- Lanes ----------
+\foreach \yt/\yb/\name in {1.40/-1.25/TESTING,
+                           -1.75/-4.40/RELEASE,
+                           -4.90/-7.55/OPERATIONS}{
+  \draw[line width=0.6pt] (-2.95,\yt) rectangle (13.75,\yb);
+  \fill (-2.95,\yt) rectangle (-2.35,\yb);
+  \node[head] at (-2.65,{(\yt+\yb)/2}) {\name};
+}
+
+% ---------- Stages ----------
+\node[task] (internal) at (0.9,0) {\textbf{Internal testing}\\ and smoke test};
+\node[task] (closed) at (5.9,0) {\textbf{Closed testing}\\ with selected testers};
+\node[task] (review) at (5.9,-3.1) {\textbf{Play review}\\ submission};
+\node[task] (rollout) at (10.9,-3.1) {\textbf{Production rollout}\\ staged for updates};
+\node[task] (monitor) at (10.9,-6.2) {\textbf{Monitor}\\ quality, security, and feedback};
+
+\foreach \n/\i in {internal/1, closed/2, review/3, rollout/4, monitor/5}
+  \node[num] at (\n.north west) {\i};
+
+% ---------- Flow ----------
+\draw[flow] (internal) -- (closed);
+\draw[flow] (closed) -- (review);
+\draw[flow] (review) -- (rollout);
+\draw[flow] (rollout) -- (monitor);
+\draw[feedback] (monitor.west) -| node[lbl, above, pos=0.25]{new release when required} (internal.south);
+
+% ---------- Legend ----------
+\begin{scope}[font=\sffamily\footnotesize]
+  \draw[flow] (-2.95,-8.05) -- ++(0.9,0) node[right]{Release path};
+  \draw[feedback] (2.2,-8.05) -- ++(0.9,0) node[right]{Feedback loop};
+\end{scope}
+\end{tikzpicture}%
+}
 \caption{Controlled rollout and maintenance cycle}
 \end{figure}
 
-\section*{6.8 Deployment Status and Evidence Register}
+\par\vspace{12pt}
+\noindent{\fontsize{17.22pt}{19.28pt}\selectfont\bfseries 6.8 Deployment Status and Evidence Register\par}
 \addcontentsline{toc}{section}{6.8 Deployment Status and Evidence Register}
 
 The supplied screenshots document account creation, publisher information, contact information, terms acceptance, public profile, payment-profile navigation, and application category selection. They are useful setup evidence, but they do not by themselves prove that a signed AAB was uploaded, that testing passed, that Google review was approved, or that the application became publicly available.
@@ -316,4 +403,5 @@ Public production rollout & Pending & Production release and availability eviden
 
 Therefore, the correct conclusion for this report is that MazdoorLink has a documented deployment procedure and partial Google Play Console setup evidence. Public publication must not be claimed until the pending evidence has been captured and reviewed by the project supervisor or authorized publisher.
 
+\ClearShipoutPictureFG
 \restoregeometry
