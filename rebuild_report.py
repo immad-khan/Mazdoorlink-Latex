@@ -84,8 +84,18 @@ def is_heading_line(text, size):
 
 def module_for_page(page_number):
     """Map physical PDF page numbers to maintainable source modules."""
+    if page_number == 1:
+        return 'frontmatter_cover'
+    if page_number <= 4:
+        return 'frontmatter_certificates'
+    if page_number <= 7:
+        return 'frontmatter_acknowledgements'
+    if page_number <= 10:
+        return 'frontmatter_toc'
+    if page_number <= 12:
+        return 'frontmatter_list_tables'
     if page_number <= 14:
-        return 'frontmatter'
+        return 'frontmatter_list_figures'
     if page_number <= 28:
         return 'chapter1_introduction'
     if page_number <= 121:
@@ -250,7 +260,8 @@ def main():
         if page_overlay:
             out.append(r'\AddToShipoutPictureFG*{\AtPageUpperLeft{\setlength{\unitlength}{1pt}\begin{picture}(0,0)'+'\n')
             out.extend(page_overlay)
-            out.append(r'\end{picture}}'+'\n')
+            # Close the two groups opened above: \AtPageUpperLeft{ ... } and \AddToShipoutPictureFG*{ ... }
+            out.append(r'\end{picture}}}'+'\n')
         out.append(r'\newpage'+'\n')
         module = module_for_page(pi + 1)
         module_pages.setdefault(module, []).append(''.join(out[page_start:]))
@@ -310,7 +321,9 @@ The final report may be updated with dated, redacted evidence after each milesto
     module_pages.setdefault('chapter6_deployment', []).append(play_deployment)
 
     module_order = [
-        'frontmatter', 'chapter1_introduction', 'chapter2_requirements',
+        'frontmatter_cover', 'frontmatter_certificates', 'frontmatter_acknowledgements',
+        'frontmatter_toc', 'frontmatter_list_tables', 'frontmatter_list_figures',
+        'chapter1_introduction', 'chapter2_requirements',
         'chapter3_design', 'chapter4_development', 'chapter5_testing',
         'chapter6_deployment', 'backmatter',
     ]
