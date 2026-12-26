@@ -20,19 +20,19 @@ The deployment process has two related parts. First, the application must be con
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[node distance=8mm and 13mm, every node/.style={font=\small},
+\begin{tikzpicture}[every node/.style={font=\small},
   box/.style={draw=blue!65, fill=blue!6, rounded corners=3pt, align=center,
               minimum width=32mm, minimum height=12mm},
   service/.style={draw=green!55!black, fill=green!7, rounded corners=3pt,
                   align=center, minimum width=34mm, minimum height=12mm},
   arrow/.style={->, >=stealth, thick, draw=black!65}]
-  \node[box] (dev) {Development team\\and source repository};
-  \node[box, right=of dev] (build) {Flutter release build\\signed AAB};
-  \node[box, right=of build] (play) {Google Play\\Console};
-  \node[box, right=of play] (user) {Worker and employer\\Android devices};
-  \node[service, below=of play] (auth) {Firebase\\Authentication};
-  \node[service, left=of auth] (firestore) {Cloud\\Firestore};
-  \node[service, right=of auth] (cloudinary) {Cloudinary\\media storage};
+  \node[box] (dev) at (0,0) {Development team\\and source repository};
+  \node[box] (build) at (4,0) {Flutter release build\\signed AAB};
+  \node[box] (play) at (8,0) {Google Play\\Console};
+  \node[box] (user) at (12,0) {Worker and employer\\Android devices};
+  \node[service] (auth) at (8,-2.2) {Firebase\\Authentication};
+  \node[service] (firestore) at (4,-2.2) {Cloud\\Firestore};
+  \node[service] (cloudinary) at (12,-2.2) {Cloudinary\\media storage};
   \draw[arrow] (dev)--node[above,align=center]{compile and sign}(build);
   \draw[arrow] (build)--node[above,align=center]{upload and test}(play);
   \draw[arrow] (play)--node[above,align=center]{approved release}(user);
@@ -156,19 +156,19 @@ The release artifact is an Android App Bundle rather than a debug APK. The follo
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[node distance=8mm and 8mm, every node/.style={font=\small},
-  step/.style={draw=blue!65, fill=blue!6, rounded corners=3pt, align=center,
+\begin{tikzpicture}[every node/.style={font=\small},
+  stagebox/.style={draw=blue!65, fill=blue!6, rounded corners=3pt, align=center,
                text width=27mm, minimum height=14mm},
-  gate/.style={draw=orange!75!black, fill=orange!10, diamond, aspect=2.2,
+  gatebox/.style={draw=orange!75!black, fill=orange!10, rounded corners=3pt,
                align=center, inner sep=2pt, text width=24mm},
   arrow/.style={->, >=stealth, thick, draw=black!65}]
-  \node[step] (source) {Freeze tested\\source code};
-  \node[step, right=of source] (config) {Select production\\configuration};
-  \node[step, right=of config] (bundle) {Build and sign\\AAB};
-  \node[step, below=of bundle] (upload) {Upload to\\testing track};
-  \node[gate, left=of upload] (pass) {Testing\\passed?};
-  \node[step, left=of pass] (release) {Promote to\\production};
-  \node[step, below=of pass] (fix) {Fix defects and\\upload new version};
+  \node[stagebox] (source) at (0,0) {Freeze tested\\source code};
+  \node[stagebox] (config) at (3.3,0) {Select production\\configuration};
+  \node[stagebox] (bundle) at (6.6,0) {Build and sign\\AAB};
+  \node[stagebox] (upload) at (6.6,-2.0) {Upload to\\testing track};
+  \node[gatebox] (pass) at (3.3,-2.0) {Testing\\passed?};
+  \node[stagebox] (release) at (0,-2.0) {Promote to\\production};
+  \node[stagebox] (fix) at (3.3,-4.0) {Fix defects and\\upload new version};
   \draw[arrow] (source)--(config)--(bundle)--(upload);
   \draw[arrow] (upload)--(pass);
   \draw[arrow] (pass)--node[above]{yes}(release);
@@ -194,15 +194,15 @@ After approval, the publisher should use a staged rollout where available. Crash
 
 \begin{figure}[htbp]
 \centering
-\begin{tikzpicture}[node distance=7mm and 10mm, every node/.style={font=\small},
+\begin{tikzpicture}[every node/.style={font=\small},
   item/.style={draw=green!55!black, fill=green!7, rounded corners=3pt, align=center,
                text width=31mm, minimum height=13mm},
   arrow/.style={->, >=stealth, thick, draw=black!65}]
-  \node[item] (internal) {Internal testing\\and smoke test};
-  \node[item, right=of internal] (closed) {Closed testing\\with selected testers};
-  \node[item, right=of closed] (review) {Play review\\submission};
-  \node[item, right=of review] (rollout) {Staged production\\rollout};
-  \node[item, below=of rollout] (monitor) {Monitor quality,\\security, and feedback};
+  \node[item] (internal) at (0,0) {Internal testing\\and smoke test};
+  \node[item] (closed) at (3.8,0) {Closed testing\\with selected testers};
+  \node[item] (review) at (7.6,0) {Play review\\submission};
+  \node[item] (rollout) at (11.4,0) {Staged production\\rollout};
+  \node[item] (monitor) at (11.4,-2.0) {Monitor quality,\\security, and feedback};
   \draw[arrow] (internal)--(closed)--(review)--(rollout)--(monitor);
   \draw[arrow] (monitor) |- node[pos=.25,below]{new release when required} (internal);
 \end{tikzpicture}
