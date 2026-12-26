@@ -65,14 +65,14 @@ The release workflow is staged so that problems can be found before any public a
 
 \begin{center}
 \begin{tikzpicture}[x=1pt,y=1pt]
-  \tikzstyle{step}=[draw=blue!65,fill=blue!5,rounded corners=3pt,align=center,text width=115pt,minimum height=37pt,font=\small]
+  \tikzstyle{deploystep}=[draw=blue!65,fill=blue!5,rounded corners=3pt,align=center,text width=115pt,minimum height=37pt,font=\small]
   \tikzstyle{arr}=[draw=blue!70,line width=1pt,->]
-  \node[step] (a) at (0,0) {Prepare and test\release build};
-  \node[step] (b) at (160,0) {Complete developer\account setup};
-  \node[step] (c) at (320,0) {Create app and\store listing};
-  \node[step] (d) at (320,-72) {Complete policy,\content, and data forms};
-  \node[step] (e) at (160,-72) {Upload AAB and\test privately};
-  \node[step] (f) at (0,-72) {Submit for review\when ready};
+  \node[deploystep] (a) at (0,0) {Prepare and test\release build};
+  \node[deploystep] (b) at (160,0) {Complete developer\account setup};
+  \node[deploystep] (c) at (320,0) {Create app and\store listing};
+  \node[deploystep] (d) at (320,-72) {Complete policy,\content, and data forms};
+  \node[deploystep] (e) at (160,-72) {Upload AAB and\test privately};
+  \node[deploystep] (f) at (0,-72) {Submit for review\when ready};
   \draw[arr] (a)--(b); \draw[arr] (b)--(c); \draw[arr] (c)--(d); \draw[arr] (d)--(e); \draw[arr] (e)--(f);
 \end{tikzpicture}
 \end{center}
