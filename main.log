@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.5) (preloaded format=pdflatex 2026.12.22)  22 DEC 2026 19:57
+This is XeTeX, Version 3.141592653-2.6-0.999998 (MiKTeX 26.5) (preloaded format=xelatex 2026.12.22)  27 DEC 2026 21:23
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -11,14 +11,14 @@ Document Class: article 2026-06-04 v1.4n Standard LaTeX document class
 (E:\mik-tex\tex/latex/base\size10.clo
 File: size10.clo 2026-06-04 v1.4n Standard LaTeX file (size option)
 )
-\c@part=\count276
-\c@section=\count277
-\c@subsection=\count278
-\c@subsubsection=\count279
-\c@paragraph=\count280
-\c@subparagraph=\count281
-\c@figure=\count282
-\c@table=\count283
+\c@part=\count273
+\c@section=\count274
+\c@subsection=\count275
+\c@subsubsection=\count276
+\c@paragraph=\count277
+\c@subparagraph=\count278
+\c@figure=\count279
+\c@table=\count280
 \abovecaptionskip=\skip50
 \belowcaptionskip=\skip51
 \bibindent=\dimen150
@@ -36,9 +36,9 @@ Package: ifvtex 2026/10/27 v1.7 ifvtex compatibility package
 (E:\mik-tex\tex/generic/iftex\iftex.sty
 Package: iftex 2026/11/17 v1.0h TeX engine tests
 ))
-\Gm@cnth=\count284
-\Gm@cntv=\count285
-\c@Gm@tempcnt=\count286
+\Gm@cnth=\count281
+\Gm@cntv=\count282
+\c@Gm@tempcnt=\count283
 \Gm@bindingoffset=\dimen151
 \Gm@wd@mp=\dimen152
 \Gm@odd@mp=\dimen153
@@ -53,45 +53,49 @@ Package: iftex 2026/11/17 v1.0h TeX engine tests
 (E:\mik-tex\tex/latex/fontspec\fontspec.sty
 Package: fontspec 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTeX
 
+(E:\mik-tex\tex/latex/fontspec\fontspec-xetex.sty
+Package: fontspec-xetex 2026/08/11 v2.9h Font selection for XeLaTeX and LuaLaTe
+X
+\l__fontspec_script_int=\count284
+\l__fontspec_language_int=\count285
+\l__fontspec_strnum_int=\count286
+\l__fontspec_tmp_int=\count287
+\l__fontspec_tmpa_int=\count288
+\l__fontspec_tmpb_int=\count289
+\l__fontspec_tmpc_int=\count290
+\l__fontspec_em_int=\count291
+\l__fontspec_emdef_int=\count292
+\l__fontspec_strong_int=\count293
+\l__fontspec_strongdef_int=\count294
+\l__fontspec_tmpa_dim=\dimen159
+\l__fontspec_tmpb_dim=\dimen160
+\l__fontspec_tmpc_dim=\dimen161
 
-! Fatal Package fontspec Error: The fontspec package requires either XeTeX or
-(fontspec)                      LuaTeX.
-(fontspec)                      
-(fontspec)                      You must change your typesetting engine to,
-(fontspec)                      e.g., "xelatex" or "lualatex" instead of
-(fontspec)                      "latex" or "pdflatex".
+(E:\mik-tex\tex/latex/base\fontenc.sty
+Package: fontenc 2026-07-31 v2.2a Standard LaTeX package
+)
+(E:\mik-tex\tex/latex/fontspec\fontspec.cfg)))
+(E:\mik-tex\tex/latex/graphics\graphicx.sty
+Package: graphicx 2026-06-26 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
 
-Type <return> to continue.
- ...                                              
-                                                  
-l.100 \msg_fatal:nn {fontspec} {cannot-use-pdftex}
-                                                  
-? 
-! Emergency stop.
- ...                                              
-                                                  
-l.100 \msg_fatal:nn {fontspec} {cannot-use-pdftex}
-                                                  
+(E:\mik-tex\tex/latex/graphics\graphics.sty
+Package: graphics 2026-05-17 v1.4h Standard LaTeX Graphics (DPC,SPQR)
 
-LaTeX does not know anything more about this error, sorry.
+(E:\mik-tex\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(E:\mik-tex\tex/latex/graphics-cfg\graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: xetex.def on input line 106.
 
-Try typing <return> to proceed.
-If that doesn't work, type X <return> to quit.
-
-This is a fatal error: LaTeX will abort.
-
-
- 
-Here is how much of TeX's memory you used:
- 971 strings out of 467209
- 14910 string characters out of 5416720
- 440747 words of memory out of 5000000
- 30579 multiletter control sequences out of 15000+600000
- 628489 words of font info for 40 fonts, out of 8000000 for 9000
- 1141 hyphenation exceptions out of 8191
- 57i,0n,65p,166b,42s stack positions out of 10000i,1000n,20000p,200000b,200000s
-!  ==> Fatal error occurred, no output PDF file produced!
-kz.sty
+(E:\mik-tex\tex/latex/graphics-def\xetex.def
+File: xetex.def 2025/11/01 v5.0p Graphics/color driver for xetex
+))
+\Gin@req@height=\dimen162
+\Gin@req@width=\dimen163
+)
+(E:\mik-tex\tex/latex/pgf/frontendlayer\tikz.sty
 (E:\mik-tex\tex/latex/pgf/basiclayer\pgf.sty
 (E:\mik-tex\tex/latex/pgf/utilities\pgfrcs.sty
 (E:\mik-tex\tex/generic/pgf/utilities\pgfutil-common.tex
@@ -360,30 +364,82 @@ Package: eso-pic 2026/05/31 v3.0e eso-pic (RN)
 \ESO@tempdima=\dimen270
 \ESO@tempdimb=\dimen271
 )
-(E:\mik-tex\tex/latex/l3kernel\l3backend-xetex.def
+(E:\mik-tex\tex/latex/pdfpages\pdfpages.sty
+Package: pdfpages 2026/03/30 v0.6h Insert pages of external PDF documents (AM)
+
+(E:\mik-tex\tex/latex/base\ifthen.sty
+Package: ifthen 2026-06-01 v1.1e Standard LaTeX ifthen package (DPC)
+) (E:\mik-tex\tex/latex/tools\calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count317
+\calc@Bcount=\count318
+\calc@Adimen=\dimen272
+\calc@Bdimen=\dimen273
+\calc@Askip=\skip52
+\calc@Bskip=\skip53
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count319
+\calc@Cskip=\skip54
+)
+(E:\mik-tex\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count320
+)
+\AM@pagewidth=\dimen274
+\AM@pageheight=\dimen275
+\AM@fboxrule=\dimen276
+
+(E:\mik-tex\tex/latex/pdfpages\ppxetex.def
+File: ppxetex.def 2026/03/30 v0.6h Pdfpages driver for XeTeX (AM)
+)
+\pdfpages@includegraphics@status=\count321
+\AM@pagebox=\box64
+\AM@global@opts=\toks31
+\AM@pagecnt=\count322
+\AM@toc@title=\toks32
+\AM@lof@heading=\toks33
+\c@AM@survey=\count323
+\AM@templatesizebox=\box65
+)
+(E:\mik-tex\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2026-08-01 v3.1.12 (3.1.12)
+\pgfarrowinset=\dimen277
+\pgfarrowlength=\dimen278
+\pgfarrowwidth=\dimen279
+\pgfarrowlinewidth=\dimen280
+)
+(E:\mik-tex\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.geom
+etric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
+
+(E:\mik-tex\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geometric.code.te
+x
+File: pgflibraryshapes.geometric.code.tex 2026-08-01 v3.1.12 (3.1.12)
+)) (E:\mik-tex\tex/latex/l3kernel\l3backend-xetex.def
 File: l3backend-xetex.def 2026-12-08 L3 backend support: XeTeX
-\g__graphics_track_int=\count317
-\g__pdfannot_backend_int=\count318
-\g__pdfannot_backend_link_int=\count319
+\g__graphics_track_int=\count324
+\g__pdfannot_backend_int=\count325
+\g__pdfannot_backend_link_int=\count326
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 13.
-LaTeX Font Info:    ... okay on input line 13.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 30.
+LaTeX Font Info:    ... okay on input line 30.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: xetex
@@ -426,185 +482,194 @@ Package fontspec Info:
 
 \symlegacymaths=\mathgroup4
 LaTeX Font Info:    Overwriting symbol font `legacymaths' in version `bold'
-(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 13.
-LaTeX Font Info:    Redeclaring math accent \acute on input line 13.
-LaTeX Font Info:    Redeclaring math accent \grave on input line 13.
-LaTeX Font Info:    Redeclaring math accent \ddot on input line 13.
-LaTeX Font Info:    Redeclaring math accent \tilde on input line 13.
-LaTeX Font Info:    Redeclaring math accent \bar on input line 13.
-LaTeX Font Info:    Redeclaring math accent \breve on input line 13.
-LaTeX Font Info:    Redeclaring math accent \check on input line 13.
-LaTeX Font Info:    Redeclaring math accent \hat on input line 13.
-LaTeX Font Info:    Redeclaring math accent \dot on input line 13.
-LaTeX Font Info:    Redeclaring math accent \mathring on input line 13.
-LaTeX Font Info:    Redeclaring math symbol \colon on input line 13.
-LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 13.
-LaTeX Font Info:    Redeclaring math symbol \Delta on input line 13.
-LaTeX Font Info:    Redeclaring math symbol \Theta on input line 13.
-LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 13.
-LaTeX Font Info:    Redeclaring math symbol \Xi on input line 13.
-LaTeX Font Info:    Redeclaring math symbol \Pi on input line 13.
-LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 13.
-LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 13.
-LaTeX Font Info:    Redeclaring math symbol \Phi on input line 13.
-LaTeX Font Info:    Redeclaring math symbol \Psi on input line 13.
-LaTeX Font Info:    Redeclaring math symbol \Omega on input line 13.
-LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 13.
-LaTeX Font Info:    Redeclaring symbol font `operators' on input line 13.
+(Font)                  OT1/cmr/m/n --> OT1/cmr/bx/n on input line 30.
+LaTeX Font Info:    Redeclaring math accent \acute on input line 30.
+LaTeX Font Info:    Redeclaring math accent \grave on input line 30.
+LaTeX Font Info:    Redeclaring math accent \ddot on input line 30.
+LaTeX Font Info:    Redeclaring math accent \tilde on input line 30.
+LaTeX Font Info:    Redeclaring math accent \bar on input line 30.
+LaTeX Font Info:    Redeclaring math accent \breve on input line 30.
+LaTeX Font Info:    Redeclaring math accent \check on input line 30.
+LaTeX Font Info:    Redeclaring math accent \hat on input line 30.
+LaTeX Font Info:    Redeclaring math accent \dot on input line 30.
+LaTeX Font Info:    Redeclaring math accent \mathring on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \colon on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Gamma on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Delta on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Theta on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Lambda on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Xi on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Pi on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Sigma on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Upsilon on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Phi on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Psi on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \Omega on input line 30.
+LaTeX Font Info:    Redeclaring math symbol \mathdollar on input line 30.
+LaTeX Font Info:    Redeclaring symbol font `operators' on input line 30.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `normal' on input line 13.
+(Font)              `operators' in the math version `normal' on input line 30.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  OT1/cmr/m/n --> TU/lmr/m/n on input line 13.
+(Font)                  OT1/cmr/m/n --> TU/lmr/m/n on input line 30.
 LaTeX Font Info:    Encoding `OT1' has changed to `TU' for symbol font
-(Font)              `operators' in the math version `bold' on input line 13.
+(Font)              `operators' in the math version `bold' on input line 30.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  OT1/cmr/bx/n --> TU/lmr/m/n on input line 13.
+(Font)                  OT1/cmr/bx/n --> TU/lmr/m/n on input line 30.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `normal'
-(Font)                  TU/lmr/m/n --> TU/lmr/m/n on input line 13.
+(Font)                  TU/lmr/m/n --> TU/lmr/m/n on input line 30.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `normal'
-(Font)                  OT1/cmr/m/it --> TU/lmr/m/it on input line 13.
+(Font)                  OT1/cmr/m/it --> TU/lmr/m/it on input line 30.
 LaTeX Font Info:    Overwriting math alphabet `\mathbf' in version `normal'
-(Font)                  OT1/cmr/bx/n --> TU/lmr/b/n on input line 13.
+(Font)                  OT1/cmr/bx/n --> TU/lmr/b/n on input line 30.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `normal'
-(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 13.
+(Font)                  OT1/cmss/m/n --> TU/lmss/m/n on input line 30.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `normal'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 13.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/m/n on input line 30.
 LaTeX Font Info:    Overwriting symbol font `operators' in version `bold'
-(Font)                  TU/lmr/m/n --> TU/lmr/b/n on input line 13.
+(Font)                  TU/lmr/m/n --> TU/lmr/b/n on input line 30.
 LaTeX Font Info:    Overwriting math alphabet `\mathit' in version `bold'
-(Font)                  OT1/cmr/bx/it --> TU/lmr/b/it on input line 13.
+(Font)                  OT1/cmr/bx/it --> TU/lmr/b/it on input line 30.
 LaTeX Font Info:    Overwriting math alphabet `\mathsf' in version `bold'
-(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 13.
+(Font)                  OT1/cmss/bx/n --> TU/lmss/b/n on input line 30.
 LaTeX Font Info:    Overwriting math alphabet `\mathtt' in version `bold'
-(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 13.
+(Font)                  OT1/cmtt/m/n --> TU/lmtt/b/n on input line 30.
+(E:\mik-tex\tex/latex/pdflscape\pdflscape.sty
+Package: pdflscape 2022-10-27 v0.13 Display of landscape pages in PDF
+
+(E:\mik-tex\tex/latex/pdflscape\pdflscape-nometadata.sty
+Package: pdflscape-nometadata 2022-10-28 v0.13 Display of landscape pages in PD
+F (HO)
+
+(E:\mik-tex\tex/latex/graphics\lscape.sty
+Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
+)
+Package pdflscape Info: Auto-detected driver: dvipdfm (xetex) on input line 98.
+
+)) (chapters/frontmatter_cover.tex
 File: report_assets/p001_img01.png Graphic file (type bmp)
 <report_assets/p001_img01.png>
+
 [1
 
-]
+]) (chapters/frontmatter_certificates.tex
 File: report_assets/p002_img02.png Graphic file (type bmp)
 <report_assets/p002_img02.png>
- [2] [3] [4] [5] [6] [7] [8] [9] [10] [11] [12] [13] [14] [15] [16] [17]
-[18] [19]
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✗ in font [lmroman7-regular]:mapping=tex-text;!
-Missing character: There is no ✓ in font [lmroman7-regular]:mapping=tex-text;!
-[20] [21] [22] [23] [24] [25] [26] [27] [28] [29] [30] [31] [32] [33] [34]
+File: report_assets/snoober-sign.png Graphic file (type bmp)
+<report_assets/snoober-sign.png>
+ [2]
+File: report_assets/snoober-sign.png Graphic file (type bmp)
+<report_assets/snoober-sign.png>
+ [3] [4])
+(chapters/frontmatter_acknowledgements.tex [5] [6] [7])
+(chapters/frontmatter_toc.tex
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 8>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 8>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 8>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 8>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 8>
+ [8
+
+]
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 9>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 9>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 9>
+ [9
+
+]
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 10>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 10>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 10>
+ [10
+
+])
+(chapters/frontmatter_list_tables.tex
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 11>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 11>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 11>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 11>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 11>
+ [11
+
+]
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 12>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 12>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 12>
+ [12
+
+])
+(chapters/frontmatter_list_figures.tex
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 13>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 13>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 13>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 13>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 13>
+ [13
+
+]
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 14>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 14>
+File: main (32).pdf Graphic file (type pdf)
+<use main (32).pdf, page 14>
+ [14
+
+])
+(chapters/chapter1_introduction.tex [15] [16] [17] [18] [19]
+File: report_assets/table_1_1_reference.png Graphic file (type bmp)
+<report_assets/table_1_1_reference.png>
+ [20] [21] [22]
+[23] [24] [25]
+File: report_assets/figure_1_1_reference.png Graphic file (type bmp)
+<report_assets/figure_1_1_reference.png>
+ [26] [27]
+File: report_assets/figure_1_2_reference.png Graphic file (type bmp)
+<report_assets/figure_1_2_reference.png>
+ [28]) (chapters/chapter2_requirements.tex [29]
+[30] [31] [32] [33] [34]
 File: report_assets/use_case_diagram_updated.png Graphic file (type bmp)
 <report_assets/use_case_diagram_updated.png>
-
-[35] [36] [37] [38] [39] [40] [41] [42] [43] [44] [45] [46] [47] [48] [49]
-[50] [51] [52] [53] [54] [55] [56] [57] [58] [59] [60] [61] [62] [63] [64]
-[65] [66] [67] [68] [69] [70] [71] [72] [73] [74] [75] [76] [77] [78] [79]
-[80] [81] [82] [83] [84] [85] [86] [87] [88]
+ [35] [36] [37] [38] [39] [40] [41] [42] [43] [44]
+[45] [46] [47] [48] [49] [50] [51] [52] [53] [54] [55] [56] [57] [58] [59]
+[60] [61] [62] [63] [64] [65] [66] [67] [68] [69] [70] [71] [72] [73] [74]
+[75] [76] [77] [78] [79] [80] [81] [82] [83] [84] [85] [86] [87] [88]
 File: report_assets/ssd_page_089.png Graphic file (type bmp)
 <report_assets/ssd_page_089.png>
  [89]
 File: report_assets/ssd_page_090.png Graphic file (type bmp)
 <report_assets/ssd_page_090.png>
- [90]
+
+[90]
 File: report_assets/ssd_page_091.png Graphic file (type bmp)
 <report_assets/ssd_page_091.png>
  [91]
@@ -619,8 +684,7 @@ File: report_assets/ssd_page_094.png Graphic file (type bmp)
  [94]
 File: report_assets/ssd_page_095.png Graphic file (type bmp)
 <report_assets/ssd_page_095.png>
-
-[95]
+ [95]
 File: report_assets/ssd_page_096.png Graphic file (type bmp)
 <report_assets/ssd_page_096.png>
  [96]
@@ -647,7 +711,8 @@ File: report_assets/ssd_page_103.png Graphic file (type bmp)
  [103]
 File: report_assets/ssd_page_104.png Graphic file (type bmp)
 <report_assets/ssd_page_104.png>
- [104]
+
+[104]
 File: report_assets/ssd_page_105.png Graphic file (type bmp)
 <report_assets/ssd_page_105.png>
  [105]
@@ -659,8 +724,7 @@ File: report_assets/ssd_page_107.png Graphic file (type bmp)
  [107]
 File: report_assets/ssd_page_108.png Graphic file (type bmp)
 <report_assets/ssd_page_108.png>
-
-[108]
+ [108]
 File: report_assets/ssd_page_109.png Graphic file (type bmp)
 <report_assets/ssd_page_109.png>
  [109]
@@ -684,7 +748,8 @@ File: report_assets/ssd_page_115.png Graphic file (type bmp)
  [115]
 File: report_assets/ssd_page_116.png Graphic file (type bmp)
 <report_assets/ssd_page_116.png>
- [116]
+
+[116]
 File: report_assets/ssd_page_117.png Graphic file (type bmp)
 <report_assets/ssd_page_117.png>
  [117]
@@ -696,11 +761,11 @@ File: report_assets/ssd_page_119.png Graphic file (type bmp)
  [119]
 File: report_assets/ssd_page_120.png Graphic file (type bmp)
 <report_assets/ssd_page_120.png>
-
-[120]
+ [120]
 File: report_assets/domain_model_page_121.png Graphic file (type bmp)
 <report_assets/domain_model_page_121.png>
- [121] [122] [123] [124] [125] [126] [127]
+ [121]) (chapters/chapter3_design.tex [122]
+[123] [124] [125] [126] [127]
 File: report_assets/software_architecture_page_128.png Graphic file (type bmp)
 <report_assets/software_architecture_page_128.png>
  [128] [129]
@@ -709,8 +774,7 @@ File: report_assets/class_diagram_page_130.png Graphic file (type bmp)
  [130] [131]
 File: report_assets/system_design_sd_page_132.png Graphic file (type bmp)
 <report_assets/system_design_sd_page_132.png>
-
-[132]
+ [132]
 File: report_assets/system_design_sd_page_133.png Graphic file (type bmp)
 <report_assets/system_design_sd_page_133.png>
  [133]
@@ -719,7 +783,8 @@ File: report_assets/system_design_sd_page_134.png Graphic file (type bmp)
  [134]
 File: report_assets/system_design_sd_page_135.png Graphic file (type bmp)
 <report_assets/system_design_sd_page_135.png>
- [135]
+
+[135]
 File: report_assets/system_design_sd_page_136.png Graphic file (type bmp)
 <report_assets/system_design_sd_page_136.png>
  [136]
@@ -729,74 +794,241 @@ File: report_assets/system_design_sd_page_137.png Graphic file (type bmp)
 File: report_assets/erd_page_139.png Graphic file (type bmp)
 <report_assets/erd_page_139.png>
  [139] [140]
-File: report_assets/p141_img01.png Graphic file (type bmp)
-<report_assets/p141_img01.png>
-File: report_assets/p141_img03.png Graphic file (type bmp)
-<report_assets/p141_img03.png>
+File: ui/customer-dashboard.png Graphic file (type bmp)
+<ui/customer-dashboard.png>
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <7> on input line 3035.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <5> on input line 3035.
+File: ui/worker-dashboard.png Graphic file (type bmp)
+<ui/worker-dashboard.png>
  [141]
-File: report_assets/p142_img07.png Graphic file (type bmp)
-<report_assets/p142_img07.png>
+File: ui/available-plumbers-customerview.png Graphic file (type bmp)
+<ui/available-plumbers-customerview.png>
+File: ui/worker-profile-customerview.png Graphic file (type bmp)
+<ui/worker-profile-customerview.png>
  [142]
-File: report_assets/p143_img06.png Graphic file (type bmp)
-<report_assets/p143_img06.png>
+File: ui/sendingvisitrequesttoworker.png Graphic file (type bmp)
+<ui/sendingvisitrequesttoworker.png>
+File: ui/request-visit2-customerview.png Graphic file (type bmp)
+<ui/request-visit2-customerview.png>
  [143]
-File: report_assets/p144_img07.png Graphic file (type bmp)
-<report_assets/p144_img07.png>
-
-[144]
-File: report_assets/p145_img06.png Graphic file (type bmp)
-<report_assets/p145_img06.png>
+File: ui/date-selection-in-requestvisit-customerview.png Graphic file (type bmp
+)
+<ui/date-selection-in-requestvisit-customerview.png>
+File: ui/awaiting-confirmation.png Graphic file (type bmp)
+<ui/awaiting-confirmation.png>
+ [144]
+File: ui/view-viait-req-by-worker.png Graphic file (type bmp)
+<ui/view-viait-req-by-worker.png>
+File: ui/after-req-accept-by-worker.png Graphic file (type bmp)
+<ui/after-req-accept-by-worker.png>
  [145]
-File: report_assets/p146_img06.png Graphic file (type bmp)
-<report_assets/p146_img06.png>
+File: ui/req-accepted-by-worker.png Graphic file (type bmp)
+<ui/req-accepted-by-worker.png>
+File: ui/mark-visit-complete-by-worker.png Graphic file (type bmp)
+<ui/mark-visit-complete-by-worker.png>
  [146]
-File: report_assets/p147_img06.png Graphic file (type bmp)
-<report_assets/p147_img06.png>
- [147]
-File: report_assets/p148_img06.png Graphic file (type bmp)
-<report_assets/p148_img06.png>
+File: ui/profile-view-worker.png Graphic file (type bmp)
+<ui/profile-view-worker.png>
+File: ui/profile-view-2-by-worker.png Graphic file (type bmp)
+<ui/profile-view-2-by-worker.png>
+
+[147]
+File: ui/worker-earning-dashboard.png Graphic file (type bmp)
+<ui/worker-earning-dashboard.png>
  [148]
-File: report_assets/p149_img06.png Graphic file (type bmp)
-<report_assets/p149_img06.png>
-File: report_assets/p149_img07.png Graphic file (type bmp)
-<report_assets/p149_img07.png>
- [149] [150] [151] [152] [153] [154] [155]
-[156] [157] [158] [159] [160] [161] [162]
+File: ui/worker-chat-worker-view.png Graphic file (type bmp)
+<ui/worker-chat-worker-view.png>
+ [149]
+File: ui/worker-settings.png Graphic file (type bmp)
+<ui/worker-settings.png>
+ [150]) (chapters/chapter4_development.tex [151] [152]
+[153] [154] [155] [156] [157] [158] [159]) (chapters/chapter5_testing.tex
+[160] [161] [162] [163]
 File: report_assets/project_page_163_image_01.png Graphic file (type bmp)
 <report_assets/project_page_163_image_01.png>
 File: report_assets/project_page_163_image_02.png Graphic file (type bmp)
 <report_assets/project_page_163_image_02.png>
- [163] [164]
+ [164] [165]
 File: report_assets/project_page_165_image_01.png Graphic file (type bmp)
 <report_assets/project_page_165_image_01.png>
- [165] [166]
+ [166] [167]
 File: report_assets/project_page_167_image_01.png Graphic file (type bmp)
 <report_assets/project_page_167_image_01.png>
- [167]
-[168]
+ [168] [169]
 File: report_assets/project_page_169_image_01.png Graphic file (type bmp)
 <report_assets/project_page_169_image_01.png>
- [169] [170]
+ [170] [171]
 File: report_assets/project_page_171_image_01.png Graphic file (type bmp)
 <report_assets/project_page_171_image_01.png>
 File: report_assets/project_page_171_image_02.png Graphic file (type bmp)
 <report_assets/project_page_171_image_02.png>
- [171] [172] [173] [174] [175] [176] [177] [178] [179]
-[180] [181] [182] [183] [184] [185] [186] [187] [188] [189] [190] [191]
-[192] [193] [194] [195] [196] [197] [198] [199] [200] [201] [202] [203]
-[204] [205] [206] [207] [208] (main.aux)
+
+[172]
+File: ui/customer-dashboard.png Graphic file (type bmp)
+<ui/customer-dashboard.png>
+ [173] [174] [175] [176] [177] [178]
+File: ui/available-plumbers-customerview.png Graphic file (type bmp)
+<ui/available-plumbers-customerview.png>
+ [179] [180] [181] [182]
+File: ui/worker-profile-customerview.png Graphic file (type bmp)
+<ui/worker-profile-customerview.png>
+ [183]
+[184] [185] [186]
+File: ui/sendingvisitrequesttoworker.png Graphic file (type bmp)
+<ui/sendingvisitrequesttoworker.png>
+File: ui/date-selection-in-requestvisit-customerview.png Graphic file (type bmp
+)
+<ui/date-selection-in-requestvisit-customerview.png>
+File: ui/awaiting-confirmation.png Graphic file (type bmp)
+<ui/awaiting-confirmation.png>
+ [187]
+File: ui/worker-dashboard.png Graphic file (type bmp)
+<ui/worker-dashboard.png>
+ [188]
+File: ui/view-viait-req-by-worker.png Graphic file (type bmp)
+<ui/view-viait-req-by-worker.png>
+ [189] [190]
+File: ui/req-accepted-by-worker.png Graphic file (type bmp)
+<ui/req-accepted-by-worker.png>
+ [191] [192] [193] [194]
+File: ui/worker-chat-worker-view.png Graphic file (type bmp)
+<ui/worker-chat-worker-view.png>
+ [195]
+[196] [197] [198] [199] [200] [201] [202] [203] [204] [205])
+(chapters/chapter6_deployment.tex
+
+Package geometry Warning: `a4paper': not available in `\newgeometry'; skipped.
+
+*geometry* verbose mode - [ newgeometry ] result:
+* driver: xetex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(90.0pt, 435.50787pt, 72.0pt)
+* v-part:(T,H,B)=(75.0pt, 725.04684pt, 45.0pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=435.50787pt
+* \textheight=725.04684pt
+* \oddsidemargin=17.73001pt
+* \evensidemargin=17.73001pt
+* \topmargin=-34.26999pt
+* \headheight=12.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=65.0pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+\deploymentFirstPage=\count327
+[206
+
+]
+File: chapter6-images/account status.png Graphic file (type bmp)
+<chapter6-images/account status.png>
+File: chapter6-images/developer-account.png Graphic file (type bmp)
+<chapter6-images/developer-account.png>
+File: chapter6-images/trader-status.png Graphic file (type bmp)
+<chapter6-images/trader-status.png>
+File: chapter6-images/dev-acc-create.png Graphic file (type bmp)
+<chapter6-images/dev-acc-create.png>
+File: chapter6-images/acc-name.png Graphic file (type bmp)
+<chapter6-images/acc-name.png>
+File: chapter6-images/google-contact.png Graphic file (type bmp)
+<chapter6-images/google-contact.png>
+File: chapter6-images/about-u.png Graphic file (type bmp)
+<chapter6-images/about-u.png>
+ [207]
+File: chapter6-images/terms-conditions.png Graphic file (type bmp)
+<chapter6-images/terms-conditions.png>
+File: chapter6-images/public-profile-create.png Graphic file (type bmp)
+<chapter6-images/public-profile-create.png>
+File: chapter6-images/adding-payment.png Graphic file (type bmp)
+<chapter6-images/adding-payment.png>
+File: chapter6-images/added-payment-profile.png Graphic file (type bmp)
+<chapter6-images/added-payment-profile.png>
+File: chapter6-images/selected-app-category.png Graphic file (type bmp)
+<chapter6-images/selected-app-category.png>
+ [208] [209] [210] [211]) (chapters/backmatter.tex [212
+
+] [213]
+[214])
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf>
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 1>
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 1>
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 1>
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 1>
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 1>
+ [215
+
+]
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 2>
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 2>
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 2>
+ [216
+
+]
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 3>
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 3>
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 3>
+ [217
+
+]
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 4>
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 4>
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 4>
+ [218
+
+]
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 5>
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 5>
+File: plag-report.pdf Graphic file (type pdf)
+<use plag-report.pdf, page 5>
+ [219
+
+] (main.aux)
  ***********
 LaTeX2e <2026-11-01>
 L3 programming layer <2026-12-08>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 15685 strings out of 402331
- 368315 string characters out of 5437783
- 1238249 words of memory out of 5000000
- 44791 multiletter control sequences out of 15000+600000
- 628617 words of font info for 56 fonts, out of 8000000 for 9000
+ 18303 strings out of 402331
+ 425808 string characters out of 5437783
+ 919171 words of memory out of 5000000
+ 47283 multiletter control sequences out of 15000+600000
+ 628753 words of font info for 73 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 92i,5n,104p,1667b,571s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 92i,17n,104p,783b,862s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on main.pdf (208 pages).
+Output written on main.pdf (219 pages).
